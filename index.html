@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>12 Days of Christmas</title>
+<style>
+    *{
+        box-sizing: border-box;
+    }
+    body {
+        min-height: 100vh;
+        font-family: Georgia, serif;
+        color: white;
+        margin: 0;
+        text-align: center;
+        background: linear-gradient(160deg, #720016, #24000a);
+        padding: 20px;
+    }
+    h1 {
+        font-size: 3em;
+        color: #ffd76a;
+    }
+
+    h2 {
+        color: #ffd76a;
+    }
+    
+    .subtitle{
+        font-size: 1.5em;
+        line-height: 1.6;
+    }
+
+    .countdown {
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid #d4af37;
+        border-radius: 18px;
+        padding: 15px;
+        margin: 15px auto;
+        max-width: 500px;
+    }
+
+    .timer {
+        font-size: 2em;
+        font-weight: bold;
+        color: #ffd76a;
+    }
+    
+    .gifts{
+        background: #a90025;
+        border: 2px solid #d4af37;
+        border-radius: 18px;
+        padding: 20px 5px;
+        color: white;
+        font-size: 1rem;
+        cursor: pointer;
+    }
+
+    .gifts.disabled{
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+
+    .gift span{
+        display: block;
+        font-size: 2rem;
+        margin-bottom: 8px;
+    }
+
+    #suprise {
+        display: none;
+        max-width: 550px;
+        margin: 20px;
+        background: #fff5e6;
+        border-radius: 20px;
+        line-height: 1.7;
+        color: #681025;
+    }
+
+    #suprise h2 {
+        color: #a90025;
+    }
+
+    .close {
+        background: #a90025;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 20px;
+        cursor: pointer;
+    }
+
+    .snow {
+        position: fixed;
+        top: -20px;
+        pointer-events: none;
+        animation: fall linear infinite;
+        z-index: 10;
+    }
+
+    @keyframes fall {
+        0% {
+            transform: translateY(-10px);
+        }
+        100% {
+            transform: translateY(100vh);
+        }
+    }
+
+    .newyear {
+        background: linear-gradient(160deg, #151527, #000);
+    }
+
+    footer {
+        margin: 30px 0;
+        color: #ffd76a;
+    }
+    </style>
+</head>
+<body>
+
+
+
+<h1>🎄 12 Days of Christmas ❤️</h1>
+
+
+
+<p class="subtitle">
+
+  A little Christmas experience<br>
+
+  made especially for you.
+
+</p>
+
+
+
+<div class="countdown">
+
+  <h2>🎅 Christmas Countdown</h2>
+
+  <div id="christmasTimer" class="timer"></div>
+
+</div>
+
+
+
+<div class="countdown">
+
+  <h2>🎆 New Year Countdown</h2>
+
+  <div id="newYearTimer" class="timer"></div>
+
+</div>
+
+
+
+<h2>🎁 Your 12 Gifts</h2>
+
+<p>One gift unlocks every day!</p>
+
+
+
+<div id="gifts" class="gifts"></div>
+
+
+
+<div id="surprise">
+
+  <h2 id="giftTitle"></h2>
+
+  <p id="giftMessage"></p>
+
+  <button class="close" onclick="closeGift()">
+
+    Close gift ❤️
+
+  </button>
+
+</div>
+
+
+
+<footer>
+
+  Made with love, just for you. ❤️
+
+</footer>
+
+
+
+<script>
+
+
+
+// CHANGE THIS YEAR IF NEEDED
+
+const year = 2026;
+
+
+
+// Tanzania time: UTC+3
+
+const christmas = new Date(
+
+  `${year}-12-25T00:00:00+03:00`
+
+);
+
+
+
+const newYear = new Date(
+
+  `${year + 1}-01-01T00:00:00+03:00`
+
+);
+
+
+
+// YOUR 12 PERSONAL GIFTS
+
+const gifts = [
+
+
+
+{
+
+  icon: "💌",
+
+  title: "A Christmas Love Letter",
+
+  message: "A little love letter, just for me. Merry Christmas, my love. Having you in my life is one of my greatest gifts."
+
+},
+
+
+
+{
+
+  icon: "📸",
+
+  title: "Our Favourite Memory",
+
+  message: "Two precious memories, and a little love letter, just for me. Remember that beautiful day we spent together?"
+
+},
+
+
+
+{
+
+  icon: "🎵",
+
+  title: "Our Song",
+
+  message: "Three little songs, reminding me where my heart belongs. This song always makes me think of you."
+
+},
+
+
+
+{
+
+  icon: "❤️",
+
+  title: "Why I Love You",
+
+  message: "Four reasons why you're my sweetest destiny. Your smile, your kindness, your laughter and your beautiful heart."
+
+},
+
+
+
+{
+
+  icon: "🎮",
+
+  title: "Our Love Quiz",
+
+  message: "Five golden clues to our love story. What was the first place we went together? Tell me your answer!"
+
+},
+
+
+
+{
+
+  icon: "🥹",
+
+  title: "Six Sweet Words",
+
+  message: "Six sweet words: I'm so glad you chose me."
+
+},
+
+
+
+{
+
+  icon: "🎆",
+
+  title: "New Year's Eve",
+
+  message: "Seven wishes for the year ahead, with you beside me instead. Thank you for being part of my year."
+
+},
+
+
+
+{
+
+  icon: "🥂",
+
+  title: "Happy New Year!",
+
+  message: "Eight dreams for our future, and a Happy New Year from me. I can't wait to make more memories with you."
+
+},
+
+
+
+{
+
+  icon: "🗺️",
+
+  title: "Our Next Adventure",
+
+  message: "Nine little adventures, just you and me. I am planning a special date for us!"
+
+},
+
+
+
+{
+
+  icon: "🫶",
+
+  title: "Little Things",
+
+  message: "Ten little things I love about you, endlessly. Your smile will always be my favourite."
+
+},
+
+
+
+{
+
+  icon: "🎟️",
+
+  title: "Love Coupon",
+
+  message: "Eleven kisses to redeem whenever you please. This coupon is valid for one romantic date!"
+
+},
+
+
+
+{
+
+  icon: "🎁",
+
+  title: "The Final Surprise",
+
+  message: "A promise of love, and a lifetime of you and me. Thank you for making my world brighter."
+
+}
+
+
+
+];
+
+
+
+// COUNTDOWN FUNCTION
+
+function updateTimers() {
+
+
+
+  const now = new Date();
+
+
+
+  function countdown(target) {
+
+
+
+    const diff = target - now;
+
+
+
+    if (diff <= 0) return "It's here! ❤️";
+
+
+
+    const days = Math.floor(diff / 86400000);
+
+    const hours = Math.floor(diff / 3600000) % 24;
+
+    const minutes = Math.floor(diff / 60000) % 60;
+
+    const seconds = Math.floor(diff / 1000) % 60;
+
+
+
+    return `${days}d ${hours}h ${minutes}m ${seconds}s`;
+
+  }
+
+
+
+  document.getElementById("christmasTimer")
+
+    .textContent = countdown(christmas);
+
+
+
+  document.getElementById("newYearTimer")
+
+    .textContent = countdown(newYear);
+
+
+
+  if (now >= newYear) {
+
+    document.body.classList.add("newyear");
+
+  }
+
+
+
+  updateGifts();
+
+}
+
+
+
+// GIFT UNLOCKING SYSTEM
+
+function updateGifts() {
+
+
+
+  const container = document.getElementById("gifts");
+
+  const now = new Date();
+
+
+
+  gifts.forEach((gift, i) => {
+
+
+
+    const unlock = new Date(
+
+      christmas.getTime() + i * 86400000
+
+    );
+
+
+
+    let button = document.getElementById("gift" + i);
+
+
+
+    if (!button) {
+
+      button = document.createElement("button");
+
+      button.id = "gift" + i;
+
+      button.className = "gift";
+
+      button.onclick = () => openGift(i);
+
+      container.appendChild(button);
+
+    }
+
+
+
+    const unlocked = now >= unlock;
+
+
+
+    button.disabled = !unlocked;
+
+
+
+    button.innerHTML = `
+
+      <span>${unlocked ? gift.icon : "🔒"}</span>
+
+      Day ${i + 1}
+
+    `;
+
+  });
+
+}
+
+
+
+// OPEN A GIFT
+
+function openGift(i) {
+
+
+
+  const unlock = christmas.getTime() + i * 86400000;
+
+
+
+  if (Date.now() < unlock) return;
+
+
+
+  const gift = gifts[i];
+
+
+
+  document.getElementById("giftTitle").textContent =
+
+    `Day ${i + 1}: ${gift.title}`;
+
+
+
+  document.getElementById("giftMessage").textContent =
+
+    `On the day ${i + 1} of Christmas, my true love sent to me... ${gift.message}`;
+
+
+
+  const panel = document.getElementById("surprise");
+
+
+
+  panel.style.display = "block";
+
+
+
+  panel.scrollIntoView({
+
+    behavior: "smooth"
+
+  });
+
+}
+
+
+
+function closeGift() {
+
+  document.getElementById("surprise")
+
+    .style.display = "none";
+
+}
+
+
+
+// FALLING SNOW
+
+for (let i = 0; i < 35; i++) {
+
+
+
+  const snow = document.createElement("div");
+
+
+
+  snow.className = "snow";
+
+  snow.textContent = "❄";
+
+
+
+  snow.style.left = Math.random() * 100 + "vw";
+
+  snow.style.fontSize = 8 + Math.random() * 15 + "px";
+
+  snow.style.animationDuration = 5 + Math.random() * 10 + "s";
+
+  snow.style.animationDelay = Math.random() * 10 + "s";
+
+
+
+  document.body.appendChild(snow);
+
+}
+
+
+
+updateTimers();
+
+setInterval(updateTimers, 1000);
+
+
+
+</script>
+
+</body>
+
+</html>
+
