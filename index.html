@@ -170,6 +170,7 @@
   <h2 id="giftTitle"></h2>
 
   <p id="giftMessage"></p>
+    <p id="giftPictures"></p>
 
   <button class="close" onclick="closeGift()">
 
@@ -526,8 +527,23 @@ function openGift(i) {
 
 
   document.getElementById("giftMessage").textContent =
+  `On the day ${i + 1} of Christmas, my true love sent to me... ${gift.message}`;
 
-    `On the day ${i + 1} of Christmas, my true love sent to me... ${gift.message}`;
+// Display pictures only on Day 2
+const pictureArea = document.getElementById("giftPictures");
+
+pictureArea.innerHTML = "";
+
+if (i === 1) {
+  pictureArea.innerHTML = `
+    <img src="IMG_6076.jpeg"
+         style="width:100%; border-radius:15px; margin-top:15px;">
+
+    <img src="IMG_6082.jpeg"
+         style="width:100%; border-radius:15px; margin-top:15px;">
+  `;
+}
+
 
 
 
