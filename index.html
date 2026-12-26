@@ -170,6 +170,8 @@
   <h2 id="giftTitle"></h2>
 
   <p id="giftMessage"></p>
+    <div id="giftPictures"></div>
+    <div id="giftSongs"></div>
     <p id="giftPictures"></p>
 
   <button class="close" onclick="closeGift()">
@@ -543,6 +545,33 @@ if (i === 1) {
          style="width:100%; border-radius:15px; margin-top:15px;">
   `;
 }
+const songArea = document.getElementById("giftSongs");
+songArea.innerHTML = "";
+
+if (i === 2) {
+  songArea.innerHTML = `
+    <h3>Three songs, three pieces of my heart ❤️</h3>
+    <p>Each song has a little something I want you to know.</p>
+
+    <div style="display:grid; gap:12px; margin-top:20px;">
+
+      <button onclick="playSong(0)">
+        🎵 Heaven
+      </button>
+
+      <button onclick="playSong(1)">
+        🎵 Colourblind
+      </button>
+
+      <button onclick="playSong(2)">
+        🎵 Overpass Graffiti
+      </button>
+
+    </div>
+
+    <div id="songPlayer" style="margin-top:20px;"></div>
+  `;
+}
 
 
 
@@ -562,7 +591,49 @@ if (i === 1) {
   });
 
 }
+    
+function playSong(index) {
 
+  const songs = [
+    {
+      title: "Heaven",
+      id: "Rk59L7yVjmo",
+      message: "I think this song captures something I sometimes struggle to put into words. There's something about you that makes the world feel a little softer, a little brighter, and a lot more beautiful. I don't need everything to be perfect. Sometimes, just having you in my life makes everything feel like it's exactly where it's supposed to be."
+    },
+
+    {
+      title: "Colourblind",
+      id: "fwYVYdI2A2I",
+      message: "We've got something so beautiful between us that we don't need the world to look any particular way. We can create our own version of beauty. Our own little world, our own memories, our own definition of happiness. And honestly, I wouldn't trade that for anything."
+    },
+
+    {
+      title: "Overpass Graffiti",
+      id: "gtR09WMSaAw",
+      message: "Remember our little promise to keep the honeymoon stage forever? I want us to be like graffiti that refuses to fade. No matter how much time passes, I want our love to keep its colour. I want us to keep being silly, excited, affectionate, and completely obsessed with each other. I don't want the magic to become just a memory. I want it to be something we keep living."
+    }
+  ];
+
+  const song = songs[index];
+
+  document.getElementById("songPlayer").innerHTML = `
+    <h3>${song.title} ❤️</h3>
+
+    <iframe
+      width="100%"
+      height="220"
+      src="https://www.youtube.com/embed/${song.id}"
+      title="${song.title}"
+      frameborder="0"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+      allowfullscreen>
+    </iframe>
+
+    <p style="margin-top:15px; line-height:1.7;">
+      ${song.message}
+    </p>
+  `;
+}
 
 
 function closeGift() {
