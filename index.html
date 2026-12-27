@@ -509,158 +509,90 @@ function updateGifts() {
 
 function openGift(i) {
 
-
-
   const unlock = christmas.getTime() + i * 86400000;
-
-
 
   if (Date.now() < unlock) return;
 
-
-
   const gift = gifts[i];
 
-
-
   document.getElementById("giftTitle").textContent =
-
     `Day ${i + 1}: ${gift.title}`;
 
-
-
   document.getElementById("giftMessage").textContent =
-  `On the day ${i + 1} of Christmas, my true love sent to me... ${gift.message}`;
+    `On the day ${i + 1} of Christmas, my true love sent to me... ${gift.message}`;
 
-// Display pictures only on Day 2
-const pictureArea = document.getElementById("giftPictures");
+  // DISPLAY PICTURES ONLY ON DAY 2
+  const pictureArea = document.getElementById("giftPictures");
+  pictureArea.innerHTML = "";
 
-pictureArea.innerHTML = "";
+  if (i === 1) {
+    pictureArea.innerHTML = `
+      <img src="IMG_6076.jpeg"
+      style="width:100%; border-radius:15px; margin-top:15px;">
 
-if (i === 1) {
-  pictureArea.innerHTML = `
-    <img src="IMG_6076.jpeg"
-         style="width:100%; border-radius:15px; margin-top:15px;">
+      <img src="IMG_6082.jpeg"
+      style="width:100%; border-radius:15px; margin-top:15px;">
+    `;
+  }
 
-    <img src="IMG_6082.jpeg"
-         style="width:100%; border-radius:15px; margin-top:15px;">
-  `;
-}
-const songArea = document.getElementById("giftSongs");
-songArea.innerHTML = "";
+  // DISPLAY SONGS ONLY ON DAY 3
+  const songArea = document.getElementById("giftSongs");
+  songArea.innerHTML = "";
 
-if (i === 2) {
-  songArea.innerHTML = `
-    <h3>Three songs, three pieces of my heart ❤️</h3>
-    <p>Each song has a little something I want you to know.</p>
+  if (i === 2) {
+    songArea.innerHTML = `
+      <h3>Three songs, three pieces of my heart ❤️</h3>
+      <p>Each song has a little something I want you to know.</p>
 
-    <div style="display:grid; gap:12px; margin-top:20px;">
+      <div style="display:grid; gap:12px; margin-top:20px;">
 
-      <button onclick="playSong(0)">
-        🎵 Heaven
-      </button>
+        <button onclick="playSong(0)">🎵 Heaven</button>
 
-      <button onclick="playSong(1)">
-        🎵 Colourblind
-      </button>
+        <button onclick="playSong(1)">🎵 Colourblind</button>
 
-      <button onclick="playSong(2)">
-        🎵 Overpass Graffiti
-      </button>
+        <button onclick="playSong(2)">🎵 Overpass Graffiti</button>
 
-    </div>
+      </div>
 
-    <div id="songPlayer" style="margin-top:20px;"></div>
-  `;
-}
+      <div id="songPlayer" style="margin-top:20px;"></div>
+    `;
+  }
 
+  // DISPLAY QUESTIONNAIRE ONLY ON DAY 4
+  const formArea = document.getElementById("giftForm");
+  formArea.innerHTML = "";
 
+  if (i === 3) {
+    formArea.innerHTML = `
+      <h3>Now it's your turn ❤️</h3>
 
+      <p>
+        I've spent the last few days telling you
+        why and how much I love you. Now I want to hear yours.
+        Four little reasons, from you to me. ❤️
+      </p>
+
+      <iframe
+        src="https://docs.google.com/forms/d/e/1FAIpQLScsSSnomE62QLHpXMah_Agqy2FUX0MAtrEBsy_GxcP4ExQz1A/viewform?embedded=true"
+        width="100%"
+        height="850"
+        frameborder="0"
+        marginheight="0"
+        marginwidth="0">
+        Loading…
+      </iframe>
+    `;
+  }
 
   const panel = document.getElementById("surprise");
 
-
-
   panel.style.display = "block";
 
-
-
   panel.scrollIntoView({
-
     behavior: "smooth"
-
   });
-
-}
-    
-function playSong(index) {
-
-  const songs = [
-    {
-      title: "Heaven",
-      id: "Rk59L7yVjmo",
-      message: "I think this song captures something I sometimes struggle to put into words. There's something about you that makes the world feel a little softer, a little brighter, and a lot more beautiful. I don't need everything to be perfect. Sometimes, just having you in my life makes everything feel like it's exactly where it's supposed to be."
-    },
-
-    {
-      title: "Colourblind",
-      id: "fwYVYdI2A2I",
-      message: "We've got something so beautiful between us that we don't need the world to look any particular way. We can create our own version of beauty. Our own little world, our own memories, our own definition of happiness. And honestly, I wouldn't trade that for anything."
-    },
-
-    {
-      title: "Overpass Graffiti",
-      id: "gtR09WMSaAw",
-      message: "Remember our little promise to keep the honeymoon stage forever? I want us to be like graffiti that refuses to fade. No matter how much time passes, I want our love to keep its colour. I want us to keep being silly, excited, affectionate, and completely obsessed with each other. I don't want the magic to become just a memory. I want it to be something we keep living."
-    }
-  ];
-
-  const song = songs[index];
-
-  document.getElementById("songPlayer").innerHTML = `
-    <h3>${song.title} ❤️</h3>
-
-    <iframe
-      width="100%"
-      height="220"
-      src="https://www.youtube.com/embed/${song.id}"
-      title="${song.title}"
-      frameborder="0"
-      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-      allowfullscreen>
-    </iframe>
-
-    <p style="margin-top:15px; line-height:1.7;">
-      ${song.message}
-    </p>
-  `;
 }
 
-const formArea = document.getElementById("giftForm");
-formArea.innerHTML = "";
-
-if (i === 3) {
-  formArea.innerHTML = `
-    <h3>Now it's your turn ❤️</h3>
-
-    <p>
-      I've spent the last few days telling you
-      why and how much I love you. Now I want to hear yours.
-      Four little reasons, from you to me. ❤️
-    </p>
-
-    
-<iframe 
-    src="https://docs.google.com/forms/d/e/1FAIpQLScsSSnomE62QLHpXMah_Agqy2FUX0MAtrEBsy_GxcP4ExQz1A/viewform?embedded=true" 
-      width="100%"
-      height="850"
-      frameborder="0"
-      marginheight="0"
-      marginwidth="0">
-      Loading…
-    </iframe>
-  `;
-}
 
 function closeGift() {
 
