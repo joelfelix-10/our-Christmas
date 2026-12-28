@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>12 Days of Christmas</title>
 <style>
-    *{
+    * {
         box-sizing: border-box;
     }
     body {
@@ -79,6 +79,22 @@
 
     #suprise h2 {
         color: #a90025;
+    }
+
+    #giftQuiz button {
+    background: #a90025;
+    color: white;
+    border: 1px solid #d4af37;
+    font-family: Georgia, serif;
+    font-size: 1em;
+    }
+
+    #giftQuiz button:disabled {
+    opacity: 0.65;
+    }
+
+    #giftQuiz textarea {
+    font-size: 1em;
     }
 
     .close {
@@ -172,8 +188,8 @@
   <p id="giftMessage"></p>
     <div id="giftPictures"></div>
     <div id="giftSongs"></div>
-    <p id="giftPictures"></p>
     <div id="giftForm"></div>
+    <div id="giftQuiz"></div>
 
   <button class="close" onclick="closeGift()">
 
@@ -281,7 +297,7 @@ const gifts = [
 
   title: "Our Love Quiz",
 
-  message: "Five golden clues to our love story. What was the first place we went together? Tell me your answer!"
+  message: "Five golden steps of our love story. "
 
 },
 
@@ -584,6 +600,29 @@ function openGift(i) {
     `;
   }
 
+ const quizArea = document.getElementById("giftQuiz");
+  quizArea.innerHTML = "";
+
+  if (i === 4) {
+    quizArea.innerHTML = `
+      <h3>How well do you know us? ❤️</h3>
+      <p>Let's see how much attention you've been paying, babe 😂</p>
+
+      <div id="quizQuestion"></div>
+      <div id="quizOptions"></div>
+      <div id="quizFeedback"></div>
+
+      <button id="quizNext" onclick="nextQuizQuestion()"
+        style="display:none; margin-top:20px;">
+        Next question ❤️
+      </button>
+
+      <div id="quizResult"></div>
+    `;
+
+    startLoveQuiz();
+  }
+
   const panel = document.getElementById("surprise");
 
   panel.style.display = "block";
@@ -593,7 +632,275 @@ function openGift(i) {
   });
 }
 
+const loveQuiz = [
+  {
+    question: "When we first met, I was watching what Netflix series?",
+    options: ["FRIENDS", "Lupin", "The Office", "The Mentalist"],
+    correct: ["Lupin"],
+    messages: {
+      correct: "Okaaaay, somebody remembers! 😂❤️",
+      wrong: "HAHAHA, babe, it was Lupin! Have you been paying attention? 😭"
+    }
+  },
 
+  {
+    question: "What's our favourite place we visited?",
+    options: ["Art Gallery", "Marina", "Al Seef", "Al Barsha Pond Park"],
+    correct: ["Al Seef"],
+    messages: {
+      correct: "Yesssss! That place holds a special little piece of us. ❤️",
+      wrong: "AL SEEF BABEEE! We need to visit again. 😂"
+    }
+  },
+
+  {
+    question: "When did we become official?",
+    options: [
+      "Even before we met",
+      "Love at first sight",
+      "8th November"
+    ],
+    correct: [],
+    messages: {
+      "Even before we met": "Soulmatesssssssssss, I like how you think. ❤️",
+      "Love at first sight": "Someone fell firstttt! 😂 I wouldn't mind believing that.",
+      "8th November": "THAT'S THE ONE! A date I'll always hold close to my heart. ❤️"
+    }
+  },
+
+  {
+  question: "What was the first song we listened to together?",
+  type: "text",
+  correct: ["slowly", "heaven"],
+  messages: {
+    correct: "Music really does hold some of our sweetest memories. 🎵❤️",
+    wrong: "Hmmm, close but not quite! 😂"
+  }
+},
+
+
+  {
+    question: "What song have I sent you that made you smile the hardest?",
+    type: "text",
+    correct: [],
+    messages: {
+      correct: "Thats amazing, I hope it still makes you smile. 🥹❤️"
+    }
+  },
+
+  {
+    question: "How long do we plan this relationship to be?",
+    options: [
+      "Till we're 70",
+      "Till death parts us",
+      "To infinity and beyond"
+    ],
+    correct: "To infinnity and beyond",
+    messages: {
+    correct: "We lockedddddddd babe",
+    wrong: "Swearrrr? haha"    
+      }
+  },
+
+  {
+    question: "What's our favourite thing to do on dates? (👀)",
+    type: "text",
+    correct: [],
+    messages: {
+      correct: "😄😄"
+    }
+  }
+];
+
+let quizIndex = 0;
+let quizScore = 0;
+let quizAnswered = false;
+
+
+// START THE QUIZ
+
+function startLoveQuiz() {
+  quizIndex = 0;
+  quizScore = 0;
+  quizAnswered = false;
+  showQuizQuestion();
+}
+
+
+// DISPLAY EACH QUESTION
+
+function showQuizQuestion() {
+  const q = loveQuiz[quizIndex];
+
+  quizAnswered = false;
+
+  document.getElementById("quizQuestion").innerHTML = `
+    <h3>Question ${quizIndex + 1} of ${loveQuiz.length}</h3>
+    <p style="font-size:1.15em;">${q.question}</p>
+  `;
+
+  const optionsArea = document.getElementById("quizOptions");
+  optionsArea.innerHTML = "";
+
+  document.getElementById("quizFeedback").innerHTML = "";
+  document.getElementById("quizNext").style.display = "none";
+
+  if (q.type === "text") {
+    optionsArea.innerHTML = `
+      <textarea id="quizTextAnswer"
+        placeholder="Tell me your answer..."
+        rows="3"
+        style="width:100%; box-sizing:border-box; padding:12px;
+        border-radius:10px; font-family:inherit;">
+      </textarea>
+
+      <button onclick="submitQuizAnswer()"
+        style="margin-top:12px;">
+        Submit answer ❤️
+      </button>
+    `;
+  } else {
+    q.options.forEach((option, index) => {
+      optionsArea.innerHTML += `
+        <button
+          onclick="submitQuizAnswer(${index})"
+          style="display:block; width:100%; margin:10px 0;
+          padding:13px; border-radius:12px; cursor:pointer;">
+          ${option}
+        </button>
+      `;
+    });
+  }
+}
+
+
+// CHECK THE ANSWER
+
+function submitQuizAnswer(selectedIndex) {
+  if (quizAnswered) return;
+
+  const q = loveQuiz[quizIndex];
+  let answer = "";
+
+  if (q.type === "text") {
+    answer = document.getElementById("quizTextAnswer").value.trim();
+
+    if (!answer) {
+      document.getElementById("quizFeedback").innerHTML =
+        "Come on babe, give me something! 😂";
+      return;
+    }
+  } else {
+    answer = q.options[selectedIndex];
+  }
+
+  quizAnswered = true;
+
+  let feedback = "";
+
+  // Questions with scored answers: 1, 2, 4 and 6
+  if ([0, 1, 3, 5].includes(quizIndex)) {
+    let isCorrect;
+
+    if (quizIndex === 3) {
+      const lowerAnswer = answer.toLowerCase();
+      isCorrect = lowerAnswer.includes("slowly") ||
+                  lowerAnswer.includes("heaven");
+    } else {
+      isCorrect = q.correct.some(
+        a => answer.toLowerCase().trim() === a.toLowerCase().trim()
+      );
+    }
+
+    if (isCorrect) {
+      quizScore++;
+      feedback = q.messages.correct;
+    } else {
+      feedback = q.messages.wrong;
+    }
+  } 
+  // Question 3: accept all three personal answers
+  else if (quizIndex === 2) {
+    feedback = q.messages[answer];
+  } 
+  // Question 5: any written answer
+  else if (quizIndex === 4) {
+    feedback = q.messages.correct;
+  } 
+  // Question 7: any written answer
+  else if (quizIndex === 6) {
+    feedback = "😄😄";
+  }
+
+  document.getElementById("quizFeedback").innerHTML = `
+    <p style="background:#fff5e6; color:#681025;
+    padding:15px; border-radius:12px; line-height:1.6;">
+      ${feedback}
+    </p>
+  `;
+
+  document.getElementById("quizNext").style.display = "inline-block";
+
+  if (quizIndex === loveQuiz.length - 1) {
+    document.getElementById("quizNext").textContent =
+      "See my result ❤️";
+  }
+
+  document.querySelectorAll("#quizOptions button").forEach(button => {
+    button.disabled = true;
+    button.style.opacity = "0.7";
+  });
+
+  const textAnswer = document.getElementById("quizTextAnswer");
+  if (textAnswer) textAnswer.disabled = true;
+}
+
+
+
+// MOVE TO THE NEXT QUESTION
+
+function nextQuizQuestion() {
+  quizIndex++;
+
+  if (quizIndex < loveQuiz.length) {
+    showQuizQuestion();
+  } else {
+    showQuizResult();
+  }
+}
+
+
+// FINAL QUIZ RESULT
+
+function showQuizResult() {
+  document.getElementById("quizQuestion").innerHTML = "";
+  document.getElementById("quizOptions").innerHTML = "";
+  document.getElementById("quizFeedback").innerHTML = "";
+  document.getElementById("quizNext").style.display = "none";
+
+  let message = "";
+
+  if (quizScore === 4) {
+    message = "PERFECT, LIKE YOU! You really do pay attention to us. ❤️";
+  } else if (quizScore === 3) {
+    message = "WOWWW! Almost perfect, babe! You know our little story so well. 🥰";
+  } else if (quizScore === 2) {
+    message = "Not bad at all, babe! Looks like you remember most of our little adventures. 🥰";
+  } else if (quizScore === 1) {
+    message = "HAHAHA, we might need a few more dates to refresh that memory! 😂❤️";
+  } else {
+    message = "It's okay babe, the important thing is that we're making many more memories together. ❤️";
+  }
+
+  document.getElementById("quizResult").innerHTML = `
+    <h2>Quiz complete! 🎉</h2>
+    <h3>Your score: ${quizScore}/4</h3>
+    <p style="line-height:1.7;">${message}</p>
+    <h3>Here's to many more memories together. ❤️</h3>
+  `;
+}
+
+    
 function closeGift() {
 
   document.getElementById("surprise")
