@@ -190,6 +190,7 @@
     <div id="giftSongs"></div>
     <div id="giftForm"></div>
     <div id="giftQuiz"></div>
+    <div id="daySixContent"></div>
 
   <button class="close" onclick="closeGift()">
 
@@ -309,7 +310,7 @@ const gifts = [
 
   title: "Six Sweet Words",
 
-  message: "Six sweet words: I'm so glad you chose me."
+  message: "Six sweet words."
 
 },
 
@@ -524,9 +525,7 @@ function updateGifts() {
 // OPEN A GIFT
 
 function openGift(i) {
-
   const unlock = christmas.getTime() + i * 86400000;
-
   if (Date.now() < unlock) return;
 
   const gift = gifts[i];
@@ -537,7 +536,6 @@ function openGift(i) {
   document.getElementById("giftMessage").textContent =
     `On the day ${i + 1} of Christmas, my true love sent to me... ${gift.message}`;
 
-  // DISPLAY PICTURES ONLY ON DAY 2
   const pictureArea = document.getElementById("giftPictures");
   pictureArea.innerHTML = "";
 
@@ -545,13 +543,11 @@ function openGift(i) {
     pictureArea.innerHTML = `
       <img src="IMG_6076.jpeg"
       style="width:100%; border-radius:15px; margin-top:15px;">
-
       <img src="IMG_6082.jpeg"
       style="width:100%; border-radius:15px; margin-top:15px;">
     `;
   }
 
-  // DISPLAY SONGS ONLY ON DAY 3
   const songArea = document.getElementById("giftSongs");
   songArea.innerHTML = "";
 
@@ -559,39 +555,103 @@ function openGift(i) {
     songArea.innerHTML = `
       <h3>Three songs, three pieces of my heart ❤️</h3>
       <p>Each song has a little something I want you to know.</p>
-
       <div style="display:grid; gap:12px; margin-top:20px;">
-
         <button onclick="playSong(0)">🎵 Heaven</button>
-
         <button onclick="playSong(1)">🎵 Colourblind</button>
-
         <button onclick="playSong(2)">🎵 Overpass Graffiti</button>
-
       </div>
-
       <div id="songPlayer" style="margin-top:20px;"></div>
     `;
   }
 
-  // DISPLAY QUESTIONNAIRE ONLY ON DAY 4
   const formArea = document.getElementById("giftForm");
   formArea.innerHTML = "";
 
   if (i === 3) {
     formArea.innerHTML = `
       <h3>Now it's your turn ❤️</h3>
-
       <p>
         I've spent the last few days telling you
         why and how much I love you. Now I want to hear yours.
         Four little reasons, from you to me. ❤️
       </p>
-
       <iframe
         src="https://docs.google.com/forms/d/e/1FAIpQLScsSSnomE62QLHpXMah_Agqy2FUX0MAtrEBsy_GxcP4ExQz1A/viewform?embedded=true"
+        width="100%" height="850" frameborder="0"
+        marginheight="0" marginwidth="0">
+        Loading…
+      </iframe>
+    `;
+  }
+
+  const quizArea = document.getElementById("giftQuiz");
+  quizArea.innerHTML = "";
+
+  if (i === 4) {
+    quizArea.innerHTML = `
+      <h3>How well do you know us? ❤️</h3>
+      <p>Let's see how much attention you've been paying, babe 😂</p>
+      <div id="quizQuestion"></div>
+      <div id="quizOptions"></div>
+      <div id="quizFeedback"></div>
+      <button id="quizNext" onclick="nextQuizQuestion()"
+      style="display:none; margin-top:20px;">
+        Next question ❤️
+      </button>
+      <div id="quizResult"></div>
+    `;
+    startLoveQuiz();
+  }
+
+  // DAY 6: SIX SWEET WORDS
+  const daySixArea = document.getElementById("daySixContent");
+  daySixArea.innerHTML = "";
+
+  if (i === 5) {
+    daySixArea.innerHTML = `
+      <h3>Six Sweet Words 🥹❤️</h3>
+
+      <p>
+        There are things you've said to me that I don't think
+        I'll ever forget. Every time you said these words,
+        my heart felt like it was floating on still water.
+        A kind of happiness and peace I can't quite explain.
+      </p>
+
+      <div style="text-align:left; margin:20px 0;">
+
+        <p>❤️ <strong>1.</strong> You are the only one I wanna do all these things with.</p>
+
+        <p>❤️ <strong>2.</strong> You make my dark days brighter.</p>
+
+        <p>❤️ <strong>3.</strong> I love you more than words can explain.</p>
+
+        <p>❤️ <strong>4.</strong> I love calling you my husband.</p>
+
+        <p>❤️ <strong>5.</strong> I wanna spend the rest of my life with you.</p>
+
+        <p>❤️ <strong>6.</strong> You are my safe space.</p>
+
+      </div>
+
+      <p>
+        Every time you said these things, you made me feel
+        like the luckiest man alive. I hope I make you feel
+        just as loved, every single day. ❤️
+      </p>
+
+      <h3>Now I want to know yours... 🥰</h3>
+
+      <p>
+        What are the six sweetest things I've ever told you?
+        I wonder which of my words stayed with you the way
+        yours stayed with me.
+      </p>
+
+      <iframe
+        src="https://docs.google.com/forms/d/e/1FAIpQLSdXYgcltvgL3cr9EshkpesCtW3hTa61V-gnDQhnVfeNSN2jog/viewform?embedded=true"
         width="100%"
-        height="850"
+        height="1096"
         frameborder="0"
         marginheight="0"
         marginwidth="0">
@@ -600,121 +660,11 @@ function openGift(i) {
     `;
   }
 
- const quizArea = document.getElementById("giftQuiz");
-  quizArea.innerHTML = "";
-
-  if (i === 4) {
-    quizArea.innerHTML = `
-      <h3>How well do you know us? ❤️</h3>
-      <p>Let's see how much attention you've been paying, babe 😂</p>
-
-      <div id="quizQuestion"></div>
-      <div id="quizOptions"></div>
-      <div id="quizFeedback"></div>
-
-      <button id="quizNext" onclick="nextQuizQuestion()"
-        style="display:none; margin-top:20px;">
-        Next question ❤️
-      </button>
-
-      <div id="quizResult"></div>
-    `;
-
-    startLoveQuiz();
-  }
-
   const panel = document.getElementById("surprise");
-
   panel.style.display = "block";
-
-  panel.scrollIntoView({
-    behavior: "smooth"
-  });
+  panel.scrollIntoView({ behavior: "smooth" });
 }
 
-const loveQuiz = [
-  {
-    question: "When we first met, I was watching what Netflix series?",
-    options: ["FRIENDS", "Lupin", "The Office", "The Mentalist"],
-    correct: ["Lupin"],
-    messages: {
-      correct: "Okaaaay, somebody remembers! 😂❤️",
-      wrong: "HAHAHA, babe, it was Lupin! Have you been paying attention? 😭"
-    }
-  },
-
-  {
-    question: "What's our favourite place we visited?",
-    options: ["Art Gallery", "Marina", "Al Seef", "Al Barsha Pond Park"],
-    correct: ["Al Seef"],
-    messages: {
-      correct: "Yesssss! That place holds a special little piece of us. ❤️",
-      wrong: "AL SEEF BABEEE! We need to visit again. 😂"
-    }
-  },
-
-  {
-    question: "When did we become official?",
-    options: [
-      "Even before we met",
-      "Love at first sight",
-      "8th November"
-    ],
-    correct: [],
-    messages: {
-      "Even before we met": "Soulmatesssssssssss, I like how you think. ❤️",
-      "Love at first sight": "Someone fell firstttt! 😂 I wouldn't mind believing that.",
-      "8th November": "THAT'S THE ONE! A date I'll always hold close to my heart. ❤️"
-    }
-  },
-
-  {
-  question: "What was the first song we listened to together?",
-  type: "text",
-  correct: ["slowly", "heaven"],
-  messages: {
-    correct: "Music really does hold some of our sweetest memories. 🎵❤️",
-    wrong: "Hmmm, close but not quite! 😂"
-  }
-},
-
-
-  {
-    question: "What song have I sent you that made you smile the hardest?",
-    type: "text",
-    correct: [],
-    messages: {
-      correct: "Thats amazing, I hope it still makes you smile. 🥹❤️"
-    }
-  },
-
-  {
-    question: "How long do we plan this relationship to be?",
-    options: [
-      "Till we're 70",
-      "Till death parts us",
-      "To infinity and beyond"
-    ],
-    correct: ["To infinity and beyond"],
-    messages: {
-        correct: "We lockedddddddd babe",
-        wrong: "Swearrrr? haha"    
-      }
-  },
-
-  {
-    question: "What's our favourite thing to do on dates? (👀)",
-    type: "text",
-    correct: [],
-    messages: {
-      correct: "😄😄"
-    }
-  }
-];
-
-let quizIndex = 0;
-let quizScore = 0;
-let quizAnswered = false;
 
 
 // START THE QUIZ
