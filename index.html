@@ -1,443 +1,273 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>12 Days of Christmas</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>12 Days of Christmas ❤️</title>
 <style>
-    * {
-        box-sizing: border-box;
-    }
-    body {
-        min-height: 100vh;
-        font-family: Georgia, serif;
-        color: white;
-        margin: 0;
-        text-align: center;
-        background: linear-gradient(160deg, #720016, #24000a);
-        padding: 20px;
-    }
-    h1 {
-        font-size: 3em;
-        color: #ffd76a;
-    }
-
-    h2 {
-        color: #ffd76a;
-    }
-    
-    .subtitle{
-        font-size: 1.5em;
-        line-height: 1.6;
-    }
-
-    .countdown {
-        background: rgba(255, 255, 255, 0.1);
-        border: 1px solid #d4af37;
-        border-radius: 18px;
-        padding: 15px;
-        margin: 15px auto;
-        max-width: 500px;
-    }
-
-    .timer {
-        font-size: 2em;
-        font-weight: bold;
-        color: #ffd76a;
-    }
-    
-    .gifts{
-        background: #a90025;
-        border: 2px solid #d4af37;
-        border-radius: 18px;
-        padding: 20px 5px;
-        color: white;
-        font-size: 1rem;
-        cursor: pointer;
-    }
-
-    .newyear-celebration {
-  background: linear-gradient(160deg, #10152D, #390B35);
-  color: white;
-  border-radius: 18px;
-  padding: 20px;
-  margin-top: 20px;
+{
+box-sizing: border-box;
 }
-
+body {
+min-height: 100vh;
+font-family: Georgia, serif;
+color: white;
+margin: 0;
+text-align: center;
+background: linear-gradient(160deg, #720016, #24000a);
+padding: 20px;
+}
+h1 { font-size: 2.5em; color: #ffd76a; }
+h2 { color: #ffd76a; }
+.subtitle {
+font-size: 1.3em;
+line-height: 1.6;
+}
+.countdown {
+background: rgba(255,255,255,0.1);
+border: 1px solid #d4af37;
+border-radius: 18px;
+padding: 15px;
+margin: 15px auto;
+max-width: 500px;
+}
+.timer {
+font-size: 1.8em;
+font-weight: bold;
+color: #ffd76a;
+}
+.gifts {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 10px;
+max-width: 550px;
+margin: auto;
+}
+.gift {
+background: #a90025;
+border: 2px solid #d4af37;
+border-radius: 15px;
+padding: 15px 5px;
+color: white;
+font-family: Georgia, serif;
+font-size: 1rem;
+cursor: pointer;
+}
+.gift:disabled {
+opacity: 0.5;
+cursor: not-allowed;
+}
+.gift span {
+display: block;
+font-size: 2rem;
+margin-bottom: 8px;
+}
+#surprise {
+display: none;
+max-width: 600px;
+margin: 20px auto;
+padding: 20px;
+background: #fff5e6;
+border-radius: 20px;
+line-height: 1.7;
+color: #681025;
+}
+#surprise h2 { color: #a90025; }
+#giftQuiz button,
+#giftSongs button {
+background: #a90025;
+color: white;
+border: 1px solid #d4af37;
+font-family: Georgia, serif;
+font-size: 1em;
+padding: 12px;
+border-radius: 12px;
+cursor: pointer;
+}
+#giftQuiz button:disabled { opacity: 0.65; }
+#giftQuiz textarea {
+font-size: 1em;
+width: 100%;
+}
+.close {
+background: #a90025;
+color: white;
+border: none;
+padding: 10px 20px;
+border-radius: 20px;
+cursor: pointer;
+margin-top: 20px;
+}
+.snow {
+position: fixed;
+top: -20px;
+pointer-events: none;
+animation: fall linear infinite;
+z-index: 10;
+}
+@keyframes fall {
+from { transform: translateY(-10px); }
+to { transform: translateY(100vh); }
+}
+.newyear {
+background: linear-gradient(160deg, #151527, #000);
+}
+.newyear-celebration {
+background: linear-gradient(160deg, #10152D, #390B35);
+color: white;
+border-radius: 18px;
+padding: 20px;
+margin-top: 20px;
+}
 .fireworks {
-  font-size: 3em;
-  animation: fireworkPulse 1.5s infinite alternate;
+font-size: 3em;
+animation: fireworkPulse 1.5s infinite alternate;
 }
-
 @keyframes fireworkPulse {
-  from { transform: scale(0.9); }
-  to { transform: scale(1.15); }
+from { transform: scale(0.9); }
+to { transform: scale(1.15); }
 }
-
 .wish {
-  background: rgba(255,255,255,0.12);
-  border: 1px solid #d4af37;
-  padding: 12px;
-  border-radius: 12px;
-  margin: 12px 0;
-  text-align: left;
+background: rgba(255,255,255,0.12);
+border: 1px solid #d4af37;
+padding: 12px;
+border-radius: 12px;
+margin: 12px 0;
+text-align: left;
 }
-
 .midnight-button {
-  background: #d4af37;
-  color: #24000a;
-  border: none;
-  padding: 14px 20px;
-  border-radius: 25px;
-  font-family: Georgia, serif;
-  font-size: 1em;
-  cursor: pointer;
+background: #d4af37;
+color: #24000a;
+border: none;
+padding: 14px 20px;
+border-radius: 25px;
+font-family: Georgia, serif;
+font-size: 1em;
+cursor: pointer;
+margin-top: 12px;
 }
-
 .midnight-button:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
+opacity: 0.5;
+cursor: not-allowed;
 }
-
-    .gifts.disabled{
-        opacity: 0.5;
-        cursor: not-allowed;
-    }
-
-    .gift span{
-        display: block;
-        font-size: 2rem;
-        margin-bottom: 8px;
-    }
-
-    #surprise {
-        display: none;
-        max-width: 550px;
-        margin: 20px;
-        background: #fff5e6;
-        border-radius: 20px;
-        line-height: 1.7;
-        color: #681025;
-    }
-
-    #surprise h2 {
-        color: #a90025;
-    }
-
-    #giftQuiz button {
-    background: #a90025;
-    color: white;
-    border: 1px solid #d4af37;
-    font-family: Georgia, serif;
-    font-size: 1em;
-    }
-
-    #giftQuiz button:disabled {
-    opacity: 0.65;
-    }
-
-    #giftQuiz textarea {
-    font-size: 1em;
-    }
-
-    .close {
-        background: #a90025;
-        color: white;
-        border: none;
-        padding: 10px 20px;
-        border-radius: 20px;
-        cursor: pointer;
-    }
-
-    .snow {
-        position: fixed;
-        top: -20px;
-        pointer-events: none;
-        animation: fall linear infinite;
-        z-index: 10;
-    }
-
-    @keyframes fall {
-        0% {
-            transform: translateY(-10px);
-        }
-        100% {
-            transform: translateY(100vh);
-        }
-    }
-
-    .newyear {
-        background: linear-gradient(160deg, #151527, #000);
-    }
-
-    footer {
-        margin: 30px 0;
-        color: #ffd76a;
-    }
-    </style>
+.form-frame {
+width: 100%;
+border: none;
+border-radius: 10px;
+margin-top: 15px;
+}
+footer {
+margin: 30px 0;
+color: #ffd76a;
+}
+</style>
 </head>
 <body>
-
-
-
 <h1>🎄 12 Days of Christmas ❤️</h1>
-
-
-
 <p class="subtitle">
-
-  A little Christmas experience<br>
-
-  made especially for you.
-
+A little Christmas experience<br>
+made especially for you.
 </p>
-
-
-
 <div class="countdown">
-
-  <h2>🎅 Christmas Countdown</h2>
-
-  <div id="christmasTimer" class="timer"></div>
-
+<h2>🎅 Christmas Countdown</h2>
+<div id="christmasTimer" class="timer"></div>
 </div>
-
-
-
 <div class="countdown">
-
-  <h2>🎆 New Year Countdown</h2>
-
-  <div id="newYearTimer" class="timer"></div>
-
+<h2>🎆 New Year Countdown</h2>
+<div id="newYearTimer" class="timer"></div>
 </div>
-
-
-
 <h2>🎁 Your 12 Gifts</h2>
-
 <p>One gift unlocks every day!</p>
-
-
-
 <div id="gifts" class="gifts"></div>
-
-
-
 <div id="surprise">
-
-  <h2 id="giftTitle"></h2>
-
-  <p id="giftMessage"></p>
-    <div id="giftPictures"></div>
-    <div id="giftSongs"></div>
-    <div id="giftForm"></div>
-    <div id="giftQuiz"></div>
-    <div id="daySixContent"></div>
-    <div id="daySevenContent"></div>
-
-  <button class="close" onclick="closeGift()">
-
-    Close gift ❤️
-
-  </button>
-
+<h2 id="giftTitle"></h2>
+<p id="giftMessage"></p>
+<div id="giftPictures"></div>
+<div id="giftSongs"></div>
+<div id="giftForm"></div>
+<div id="giftQuiz"></div>
+<div id="daySixContent"></div>
+<div id="daySevenContent"></div>
+<button class="close" onclick="closeGift()">
+Close gift ❤️
+</button>
 </div>
-
-
-
 <footer>
-
-  Made with love, just for you. ❤️
-
+Made with love, just for you. ❤️
 </footer>
-
-
-
 <script>
-
-
-
-// CHANGE THIS YEAR IF NEEDED
-
+// DATES: TANZANIA TIME (UTC+3)
 const year = 2026;
-
-
-
-// Tanzania time: UTC+3
-
 const christmas = new Date(
-
-  `${year}-12-25T00:00:00+03:00`
-
+`${year}-12-25T00:00:00+03:00`
 );
-
-
-
 const newYear = new Date(
-
-  `${year + 1}-01-01T00:00:00+03:00`
-
+`${year + 1}-01-01T00:00:00+03:00`
 );
-
-
-
-// YOUR 12 PERSONAL GIFTS
-
+// ALL 12 GIFTS
 const gifts = [
-
-
-
 {
-
-  icon: "💌",
-
-  title: "A Christmas Love Letter",
-
-  message: "A little love letter, just for me. Merry Christmas, my love. Having you in my life is one of my greatest gifts."
-
+icon:"💌",
+title:"A Christmas Love Letter",
+message:"A little love letter, just for me. Merry Christmas, my love. Having you in my life is one of my greatest gifts."
 },
-
-
-
 {
-
-  icon: "📸",
-
-  title: "Our Favourite Memory",
-
-  message: "Two precious memories, and a little love letter, just for me. Remember that beautiful day we spent together?"
-
+icon:"📸",
+title:"Our Favourite Memory",
+message:"Two precious memories, and a little love letter, just for me. Remember that beautiful day we spent together?"
 },
-
-
-
 {
-
-  icon: "🎵",
-
-  title: "Our Song",
-
-  message: "Three little songs, reminding me where my heart belongs. This song always makes me think of you."
-
+icon:"🎵",
+title:"Our Song",
+message:"Three little songs, reminding me where my heart belongs. This song always makes me think of you."
 },
-
-
-
 {
-
-  icon: "❤️",
-
-  title: "Why I Love You",
-
-  message: "Four reasons why you're my sweetest destiny. Your smile, your bodyyyy, your laughter and your sweet words."
-
+icon:"❤️",
+title:"Why I Love You",
+message:"Four reasons why you're my sweetest destiny. Your smile, your bodyyyy, your laughter and your sweet words."
 },
-
-
-
 {
-
-  icon: "🎮",
-
-  title: "Our Love Quiz",
-
-  message: "Five golden steps of our love story. "
-
+icon:"🎮",
+title:"Our Love Quiz",
+message:"Five golden steps of our love story."
 },
-
-
-
 {
-
-  icon: "🥹",
-
-  title: "Six Sweet Words",
-
-  message: "Six sweet words."
-
+icon:"🥹",
+title:"Six Sweet Words",
+message:"Six sweet words."
 },
-
-
-
 {
-
-  icon: "🎆",
-
-  title: "New Year's Eve",
-
-  message: "Seven wishes for the year ahead, with you beside me instead. Thank you for being part of my year."
-
+icon:"🎆",
+title:"New Year's Eve",
+message:"Seven wishes for the year ahead, with you beside me instead. Thank you for being part of my year."
 },
-
-
-
 {
-
-  icon: "🥂",
-
-  title: "Happy New Year!",
-
-  message: "Eight dreams for our future, and a Happy New Year from me. I can't wait to make more memories with you."
-
+icon:"🥂",
+title:"Happy New Year!",
+message:"Eight dreams for our future, and a Happy New Year from me. I can't wait to make more memories with you."
 },
-
-
-
 {
-
-  icon: "🗺️",
-
-  title: "Our Next Adventure",
-
-  message: "Nine little adventures, just you and me. I am planning a special date for us!"
-
+icon:"🗺️",
+title:"Our Next Adventure",
+message:"Nine little adventures, just you and me. I am planning a special date for us!"
 },
-
-
-
 {
-
-  icon: "🫶",
-
-  title: "Little Things",
-
-  message: "Ten little things I love about you, endlessly. Your smile will always be my favourite."
-
+icon:"🫶",
+title:"Little Things",
+message:"Ten little things I love about you, endlessly. Your smile will always be my favourite."
 },
-
-
-
 {
-
-  icon: "🎟️",
-
-  title: "Love Coupon",
-
-  message: "Eleven kisses to redeem whenever you please. This coupon is valid for one romantic date!"
-
+icon:"🎟️",
+title:"Love Coupon",
+message:"Eleven kisses to redeem whenever you please. This coupon is valid for one romantic date!"
 },
-
-
-
 {
-
-  icon: "🎁",
-
-  title: "The Final Surprise",
-
-  message: "A promise of love, and a lifetime of you and me. Thank you for making my world brighter."
-
+icon:"🎁",
+title:"The Final Surprise",
+message:"A promise of love, and a lifetime of you and me. Thank you for making my world brighter."
 }
-
-
-
 ];
-
-
-
-// COUNTDOWN FUNCTION
-
+// COUNTDOWNS
 function updateTimers() {
 const now = new Date();
 function countdown(target) {
@@ -597,16 +427,18 @@ document.getElementById("daySevenContent").innerHTML = `
 Welcome to our next chapter ❤️
 </h2>
 <p>
-Another year is coming to an end, and omdss havent we made so many memories, ryt babe?
+Another year is coming to an end, and if there's
+one person I want beside me in every chapter
+that follows, it's you.
 </p>
-<h3 style="color:#FFD76A;">Seven highlights of 2026 🥂</h3>
+<h3 style="color:#FFD76A;">Seven wishes for us 🥂</h3>
 <div class="wish">1. Meeting you.</div>
 <div class="wish">2. Hugging you.</div>
 <div class="wish">3. Carrying you.</div>
 <div class="wish">4. Kissing you.</div>
 <div class="wish">5. Spending nights w you.</div>
 <div class="wish">6. Listening and dancing to music w you.</div>
-<div class="wish">7. Every moment w you. ❤️</div>
+<div class="wish">7. Every moment with you. ❤️</div>
 <hr style="border-color:#d4af37; margin:25px 0;">
 <h3 style="color:#FFD76A;">
 Our 2026 highlights 💌
@@ -617,7 +449,7 @@ take a little moment to appreciate the year we've had.
 2026 gave us memories, laughter, lessons and so many
 little moments that I'll always treasure.
 I want to know which moments meant the most to you,
-what made you smile, sad, laugh, and every single emotion.
+what made you smile, cry, laugh, and every other emotion
 Let's take a little trip down memory lane of your 2026 babe. ❤️
 </p>
 <div id="newYearForm">
@@ -993,4 +825,3 @@ setInterval(updateTimers, 1000);
 </script>
 </body>
 </html>
-
