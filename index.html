@@ -56,6 +56,49 @@
         cursor: pointer;
     }
 
+    .newyear-celebration {
+  background: linear-gradient(160deg, #10152D, #390B35);
+  color: white;
+  border-radius: 18px;
+  padding: 20px;
+  margin-top: 20px;
+}
+
+.fireworks {
+  font-size: 3em;
+  animation: fireworkPulse 1.5s infinite alternate;
+}
+
+@keyframes fireworkPulse {
+  from { transform: scale(0.9); }
+  to { transform: scale(1.15); }
+}
+
+.wish {
+  background: rgba(255,255,255,0.12);
+  border: 1px solid #d4af37;
+  padding: 12px;
+  border-radius: 12px;
+  margin: 12px 0;
+  text-align: left;
+}
+
+.midnight-button {
+  background: #d4af37;
+  color: #24000a;
+  border: none;
+  padding: 14px 20px;
+  border-radius: 25px;
+  font-family: Georgia, serif;
+  font-size: 1em;
+  cursor: pointer;
+}
+
+.midnight-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
     .gifts.disabled{
         opacity: 0.5;
         cursor: not-allowed;
@@ -67,7 +110,7 @@
         margin-bottom: 8px;
     }
 
-    #suprise {
+    #surprise {
         display: none;
         max-width: 550px;
         margin: 20px;
@@ -77,7 +120,7 @@
         color: #681025;
     }
 
-    #suprise h2 {
+    #surprise h2 {
         color: #a90025;
     }
 
@@ -191,6 +234,7 @@
     <div id="giftForm"></div>
     <div id="giftQuiz"></div>
     <div id="daySixContent"></div>
+    <div id="daySevenContent"></div>
 
   <button class="close" onclick="closeGift()">
 
@@ -395,513 +439,558 @@ const gifts = [
 // COUNTDOWN FUNCTION
 
 function updateTimers() {
-
-
-
-  const now = new Date();
-
-
-
-  function countdown(target) {
-
-
-
-    const diff = target - now;
-
-
-
-    if (diff <= 0) return "It's here! ❤️";
-
-
-
-    const days = Math.floor(diff / 86400000);
-
-    const hours = Math.floor(diff / 3600000) % 24;
-
-    const minutes = Math.floor(diff / 60000) % 60;
-
-    const seconds = Math.floor(diff / 1000) % 60;
-
-
-
-    return `${days}d ${hours}h ${minutes}m ${seconds}s`;
-
-  }
-
-
-
-  document.getElementById("christmasTimer")
-
-    .textContent = countdown(christmas);
-
-
-
-  document.getElementById("newYearTimer")
-
-    .textContent = countdown(newYear);
-
-
-
-  if (now >= newYear) {
-
-    document.body.classList.add("newyear");
-
-  }
-
-
-
-  updateGifts();
-
+const now = new Date();
+function countdown(target) {
+const diff = target - now;
+if (diff <= 0) return "It's here! ❤️";
+const days = Math.floor(diff / 86400000);
+const hours = Math.floor(diff / 3600000) % 24;
+const minutes = Math.floor(diff / 60000) % 60;
+const seconds = Math.floor(diff / 1000) % 60;
+return `${days}d ${hours}h ${minutes}m ${seconds}s`;
 }
-
-
-
-// GIFT UNLOCKING SYSTEM
-
+document.getElementById("christmasTimer").textContent =
+countdown(christmas);
+document.getElementById("newYearTimer").textContent =
+countdown(newYear);
+if (now >= newYear) {
+document.body.classList.add("newyear");
+}
+updateMidnightButton();
+updateGifts();
+}
+// UNLOCK GIFTS
 function updateGifts() {
-
-
-
-  const container = document.getElementById("gifts");
-
-  const now = new Date();
-
-
-
-  gifts.forEach((gift, i) => {
-
-
-
-    const unlock = new Date(
-
-      christmas.getTime() + i * 86400000
-
-    );
-
-
-
-    let button = document.getElementById("gift" + i);
-
-
-
-    if (!button) {
-
-      button = document.createElement("button");
-
-      button.id = "gift" + i;
-
-      button.className = "gift";
-
-      button.onclick = () => openGift(i);
-
-      container.appendChild(button);
-
-    }
-
-
-
-    const unlocked = now >= unlock;
-
-
-
-    button.disabled = !unlocked;
-
-
-
-    button.innerHTML = `
-
-      <span>${unlocked ? gift.icon : "🔒"}</span>
-
-      Day ${i + 1}
-
-    `;
-
-  });
-
+const container = document.getElementById("gifts");
+const now = new Date();
+gifts.forEach((gift, i) => {
+const unlock = new Date(
+christmas.getTime() + i * 86400000
+);
+let button = document.getElementById("gift" + i);
+if (!button) {
+button = document.createElement("button");
+button.id = "gift" + i;
+button.className = "gift";
+button.onclick = () => openGift(i);
+container.appendChild(button);
 }
-
-
-
-// OPEN A GIFT
-
+const unlocked = now >= unlock;
+button.disabled = !unlocked;
+button.innerHTML = `
+<span>${unlocked ? gift.icon : "🔒"}</span>
+Day ${i + 1}
+`;
+});
+}
+// OPEN GIFTS
 function openGift(i) {
-  const unlock = christmas.getTime() + i * 86400000;
-  if (Date.now() < unlock) return;
-
-  const gift = gifts[i];
-
-  document.getElementById("giftTitle").textContent =
-    `Day ${i + 1}: ${gift.title}`;
-
-  document.getElementById("giftMessage").textContent =
-    `On the day ${i + 1} of Christmas, my true love sent to me... ${gift.message}`;
-
-  const pictureArea = document.getElementById("giftPictures");
-  pictureArea.innerHTML = "";
-
-  if (i === 1) {
-    pictureArea.innerHTML = `
-      <img src="IMG_6076.jpeg"
-      style="width:100%; border-radius:15px; margin-top:15px;">
-      <img src="IMG_6082.jpeg"
-      style="width:100%; border-radius:15px; margin-top:15px;">
-    `;
-  }
-
-  const songArea = document.getElementById("giftSongs");
-  songArea.innerHTML = "";
-
-  if (i === 2) {
-    songArea.innerHTML = `
-      <h3>Three songs, three pieces of my heart ❤️</h3>
-      <p>Each song has a little something I want you to know.</p>
-      <div style="display:grid; gap:12px; margin-top:20px;">
-        <button onclick="playSong(0)">🎵 Heaven</button>
-        <button onclick="playSong(1)">🎵 Colourblind</button>
-        <button onclick="playSong(2)">🎵 Overpass Graffiti</button>
-      </div>
-      <div id="songPlayer" style="margin-top:20px;"></div>
-    `;
-  }
-
-  const formArea = document.getElementById("giftForm");
-  formArea.innerHTML = "";
-
-  if (i === 3) {
-    formArea.innerHTML = `
-      <h3>Now it's your turn ❤️</h3>
-      <p>
-        I've spent the last few days telling you
-        why and how much I love you. Now I want to hear yours.
-        Four little reasons, from you to me. ❤️
-      </p>
-      <iframe
-        src="https://docs.google.com/forms/d/e/1FAIpQLScsSSnomE62QLHpXMah_Agqy2FUX0MAtrEBsy_GxcP4ExQz1A/viewform?embedded=true"
-        width="100%" height="850" frameborder="0"
-        marginheight="0" marginwidth="0">
-        Loading…
-      </iframe>
-    `;
-  }
-
-  const quizArea = document.getElementById("giftQuiz");
-  quizArea.innerHTML = "";
-
-  if (i === 4) {
-    quizArea.innerHTML = `
-      <h3>How well do you know us? ❤️</h3>
-      <p>Let's see how much attention you've been paying, babe 😂</p>
-      <div id="quizQuestion"></div>
-      <div id="quizOptions"></div>
-      <div id="quizFeedback"></div>
-      <button id="quizNext" onclick="nextQuizQuestion()"
-      style="display:none; margin-top:20px;">
-        Next question ❤️
-      </button>
-      <div id="quizResult"></div>
-    `;
-    startLoveQuiz();
-  }
-
-  // DAY 6: SIX SWEET WORDS
-  const daySixArea = document.getElementById("daySixContent");
-  daySixArea.innerHTML = "";
-
-  if (i === 5) {
-    daySixArea.innerHTML = `
-      <h3>Six Sweet Words 🥹❤️</h3>
-
-      <p>
-        There are things you've said to me that I don't think
-        I'll ever forget. Every time you said these words,
-        my heart felt like it was floating on still water.
-        A kind of happiness and peace I can't quite explain.
-      </p>
-
-      <div style="text-align:left; margin:20px 0;">
-
-        <p>❤️ <strong>1.</strong> You are the only one I wanna do all these things with.</p>
-
-        <p>❤️ <strong>2.</strong> You make my dark days brighter.</p>
-
-        <p>❤️ <strong>3.</strong> I love you more than words can explain.</p>
-
-        <p>❤️ <strong>4.</strong> I love calling you my husband.</p>
-
-        <p>❤️ <strong>5.</strong> I wanna spend the rest of my life with you.</p>
-
-        <p>❤️ <strong>6.</strong> You are my safe space.</p>
-
-      </div>
-
-      <p>
-        Every time you said these things, you made me feel
-        like the luckiest man alive. I hope I make you feel
-        just as loved, every single day. ❤️
-      </p>
-
-      <h3>Now I want to know yours... 🥰</h3>
-
-      <p>
-        What are the six sweetest things I've ever told you?
-        I wonder which of my words stayed with you the way
-        yours stayed with me.
-      </p>
-
-      <iframe
-        src="https://docs.google.com/forms/d/e/1FAIpQLSdXYgcltvgL3cr9EshkpesCtW3hTa61V-gnDQhnVfeNSN2jog/viewform?embedded=true"
-        width="100%"
-        height="1096"
-        frameborder="0"
-        marginheight="0"
-        marginwidth="0">
-        Loading…
-      </iframe>
-    `;
-  }
-
-  const panel = document.getElementById("surprise");
-  panel.style.display = "block";
-  panel.scrollIntoView({ behavior: "smooth" });
+const unlock = christmas.getTime() + i * 86400000;
+if (Date.now() < unlock) return;
+const gift = gifts[i];
+document.getElementById("giftTitle").textContent =
+`Day ${i + 1}: ${gift.title}`;
+document.getElementById("giftMessage").textContent =
+`On the day ${i + 1} of Christmas, my true love sent to me... ${gift.message}`;
+// CLEAR PREVIOUS GIFT CONTENT
+document.getElementById("giftPictures").innerHTML = "";
+document.getElementById("giftSongs").innerHTML = "";
+document.getElementById("giftForm").innerHTML = "";
+document.getElementById("giftQuiz").innerHTML = "";
+document.getElementById("daySixContent").innerHTML = "";
+document.getElementById("daySevenContent").innerHTML = "";
+// DAY 2: PHOTOS
+if (i === 1) {
+document.getElementById("giftPictures").innerHTML = `
+<img src="IMG_6076.jpeg"
+style="width:100%; border-radius:15px; margin-top:15px;">
+<img src="IMG_6082.jpeg"
+style="width:100%; border-radius:15px; margin-top:15px;">
+`;
 }
-
-
-
-// START THE QUIZ
-
+// DAY 3: SONGS
+if (i === 2) {
+document.getElementById("giftSongs").innerHTML = `
+<h3>Three songs, three pieces of my heart ❤️</h3>
+<p>Each song has a little something I want you to know.</p>
+<div style="display:grid; gap:12px; margin-top:20px;">
+<button onclick="playSong(0)">🎵 Heaven</button>
+<button onclick="playSong(1)">🎵 Colourblind</button>
+<button onclick="playSong(2)">🎵 Overpass Graffiti</button>
+</div>
+<div id="songPlayer" style="margin-top:20px;"></div>
+`;
+}
+// DAY 4: GOOGLE FORM
+if (i === 3) {
+document.getElementById("giftForm").innerHTML = `
+<h3>Now it's your turn ❤️</h3>
+<p>
+I've spent the last few days telling you
+why and how much I love you. Now I want to hear yours.
+Four little reasons, from you to me. ❤️
+</p>
+<iframe class="form-frame"
+src="https://docs.google.com/forms/d/e/1FAIpQLScsSSnomE62QLHpXMah_Agqy2FUX0MAtrEBsy_GxcP4ExQz1A/viewform?embedded=true"
+height="850">
+</iframe>
+`;
+}
+// DAY 5: LOVE QUIZ
+if (i === 4) {
+document.getElementById("giftQuiz").innerHTML = `
+<h3>How well do you know us? ❤️</h3>
+<p>Let's see how much attention you've been paying, babe 😂</p>
+<div id="quizQuestion"></div>
+<div id="quizOptions"></div>
+<div id="quizFeedback"></div>
+<button id="quizNext"
+onclick="nextQuizQuestion()"
+style="display:none; margin-top:20px;">
+Next question ❤️
+</button>
+<div id="quizResult"></div>
+`;
+startLoveQuiz();
+}
+// DAY 6: SIX SWEET WORDS
+if (i === 5) {
+document.getElementById("daySixContent").innerHTML = `
+<h3>Six Sweet Words 🥹❤️</h3>
+<p>
+There are things you've said to me that I don't think
+I'll ever forget. Every time you said these words,
+my heart felt like it was floating on still water.
+A kind of happiness and peace I can't quite explain.
+</p>
+<div style="text-align:left; margin:20px 0;">
+<p>❤️ <strong>1.</strong> You are the only one I wanna do all these things with.</p>
+<p>❤️ <strong>2.</strong> You make my dark days brighter.</p>
+<p>❤️ <strong>3.</strong> I love you more than words can explain.</p>
+<p>❤️ <strong>4.</strong> I love calling you my husband.</p>
+<p>❤️ <strong>5.</strong> I wanna spend the rest of my life with you.</p>
+<p>❤️ <strong>6.</strong> You are my safe space.</p>
+</div>
+<p>
+Every time you said these things, you made me feel
+like the luckiest man alive. I hope I make you feel
+just as loved, every single day. ❤️
+</p>
+<h3>Now I want to know yours... 🥰</h3>
+<p>
+What are the six sweetest things I've ever told you?
+I wonder which of my words stayed with you the way
+yours stayed with me.
+</p>
+<iframe class="form-frame"
+src="https://docs.google.com/forms/d/e/1FAIpQLSdXYgcltvgL3cr9EshkpesCtW3hTa61V-gnDQhnVfeNSN2jog/viewform?embedded=true"
+height="1096">
+</iframe>
+`;
+}
+// DAY 7: NEW YEAR'S EVE
+if (i === 6) {
+document.getElementById("daySevenContent").innerHTML = `
+<div class="newyear-celebration">
+<div class="fireworks">🎆 ✨ 🎇</div>
+<h2 style="color:#FFD76A;">
+Welcome to our next chapter ❤️
+</h2>
+<p>
+Another year is coming to an end, and omdss havent we made so many memories, ryt babe?
+</p>
+<h3 style="color:#FFD76A;">Seven highlights of 2026 🥂</h3>
+<div class="wish">1. Meeting you.</div>
+<div class="wish">2. Hugging you.</div>
+<div class="wish">3. Carrying you.</div>
+<div class="wish">4. Kissing you.</div>
+<div class="wish">5. Spending nights w you.</div>
+<div class="wish">6. Listening and dancing to music w you.</div>
+<div class="wish">7. Every moment w you. ❤️</div>
+<hr style="border-color:#d4af37; margin:25px 0;">
+<h3 style="color:#FFD76A;">
+Our 2026 highlights 💌
+</h3>
+<p>
+Before we step into another year, I want us to
+take a little moment to appreciate the year we've had.
+2026 gave us memories, laughter, lessons and so many
+little moments that I'll always treasure.
+I want to know which moments meant the most to you,
+what made you smile, sad, laugh, and every single emotion.
+Let's take a little trip down memory lane of your 2026 babe. ❤️
+</p>
+<div id="newYearForm">
+<iframe class="form-frame"
+src="https://docs.google.com/forms/d/e/1FAIpQLSdgXrW8PMPW4pMR6R_8Czkq76UGHv5wS9treM5LHCrhVKtVUg/viewform?embedded=true"
+height="1398">
+</iframe>
+</div>
+<button class="midnight-button"
+onclick="revealAfterFormMessage()">
+I've submitted my answers ❤️
+</button>
+<div id="afterFormMessage" style="
+display:none;
+background:rgba(255,255,255,0.12);
+border:1px solid #d4af37;
+border-radius:15px;
+padding:18px;
+margin-top:20px;
+">
+<h3 style="color:#FFD76A;">And just like that... 🥹❤️</h3>
+<p>
+We've captured another little piece of our story.
+Thank you for making 2026 so special.
+</p>
+<p>
+Here's to another year of loving, laughing,
+growing and choosing each other.
+</p>
+<h3 style="color:#FFD76A;">
+Happy New Year, my love! 🥂❤️
+</h3>
+</div>
+<hr style="border-color:#d4af37; margin:25px 0;">
+<h3 style="color:#FFD76A;">
+A little message for midnight ❤️
+</h3>
+<p id="midnightCountdown">
+Our midnight surprise is waiting...
+</p>
+<button id="midnightButton"
+class="midnight-button"
+onclick="openMidnightLetter()"
+disabled>
+Open my midnight letter ❤️
+</button>
+<div id="midnightLetter"
+style="display:none; margin-top:20px;">
+<h3 style="color:#FFD76A;">
+Happy New Year, my love! 🥂
+</h3>
+<p style="line-height:1.8;">
+I don't know everything this new year has waiting
+for us, but I know one thing: I want to experience
+it with you.
+Whatever comes, I hope we keep finding reasons
+to laugh, choosing each other, and making this
+love something we're proud of.
+Here's to another year of us.
+I love you. ❤️
+</p>
+<div class="fireworks">🎆 ❤️ 🎇</div>
+</div>
+</div>
+`;
+}
+const panel = document.getElementById("surprise");
+panel.style.display = "block";
+panel.scrollIntoView({ behavior: "smooth" });
+if (i === 6) updateMidnightButton();
+}
+// DAY 3: SONG PLAYER
+function playSong(index) {
+const songs = [
+{
+id:"Rk59L7yVjmo",
+title:"Heaven",
+message:"I think this song captures something I sometimes struggle to put into words. There's something about you that makes the world feel a little softer, a little brighter, and a lot more beautiful. I don't need everything to be perfect. Sometimes, just having you in my life makes everything feel like it's exactly where it's supposed to be."
+},
+{
+id:"fwYVYdI2A2I",
+title:"Colourblind",
+message:"We've got something so beautiful between us that we don't need the world to look any particular way. We can create our own version of beauty. Our own little world, our own memories, our own definition of happiness. And honestly, I wouldn't trade that for anything."
+},
+{
+id:"gtR09WMSaAw",
+title:"Overpass Graffiti",
+message:"Remember our little promise to keep the honeymoon stage forever? I want us to be like graffiti that refuses to fade. No matter how much time passes, I want our love to keep its colour. I want us to keep being silly, excited, affectionate, and completely obsessed with each other. I don't want the magic to become just a memory. I want it to be something we keep living."
+}
+];
+const song = songs[index];
+document.getElementById("songPlayer").innerHTML = `
+<h3>${song.title} ❤️</h3>
+<iframe
+width="100%"
+height="200"
+src="https://www.youtube.com/embed/${song.id}"
+title="${song.title}"
+frameborder="0"
+allow="accelerometer; autoplay; clipboard-write;
+encrypted-media; gyroscope; picture-in-picture"
+allowfullscreen>
+</iframe>
+<p style="line-height:1.7;">${song.message}</p>
+`;
+}
+// DAY 5: QUIZ QUESTIONS
+const loveQuiz = [
+{
+question:"When we first met, I was watching what Netflix series?",
+options:["FRIENDS","Lupin","The Office","The Mentalist"],
+correct:["Lupin"],
+messages:{
+correct:"Okaaaay, somebody remembers! 😂❤️",
+wrong:"HAHAHA, babe, it was Lupin! Have you been paying attention? 😭"
+}
+},
+{
+question:"What's our favourite place we visited?",
+options:["Art Gallery","Marina","Al Seef","Al Barsha Pond Park"],
+correct:["Al Seef"],
+messages:{
+correct:"Yesssss! That place holds a special little piece of us. ❤️",
+wrong:"AL SEEF BABEEE! We need to visit again. 😂"
+}
+},
+{
+question:"When did we become official?",
+options:[
+"Even before we met",
+"Love at first sight",
+"8th November"
+],
+correct:[],
+messages:{
+"Even before we met":"Soulmatesssssssssss, I like how you think. ❤️",
+"Love at first sight":"Someone fell firstttt! 😂 I wouldn't mind believing that.",
+"8th November":"THAT'S THE ONE! A date I'll always hold close to my heart. ❤️"
+}
+},
+{
+question:"What was the first song we listened to together?",
+type:"text",
+correct:["slowly","heaven"],
+messages:{
+correct:"Music really does hold some of our sweetest memories. 🎵❤️",
+wrong:"Hmmm, close but not quite! 😂"
+}
+},
+{
+question:"What song have I sent you that made you smile the hardest?",
+type:"text",
+correct:[],
+messages:{
+correct:"That's amazing, I hope it still makes you smile. 🥹❤️"
+}
+},
+{
+question:"How long do we plan this relationship to be?",
+options:[
+"Till we're 70",
+"Till death parts us",
+"To infinity and beyond"
+],
+correct:["To infinity and beyond"],
+messages:{
+correct:"WE LOCKEDDDDD BABE! ♾️❤️",
+wrong:"😭😭 There is no end babe 😂"
+}
+},
+{
+question:"What's our favourite thing to do on dates? (👀)",
+type:"text",
+correct:[],
+messages:{
+correct:"😄😄"
+}
+}
+];
+let quizIndex = 0;
+let quizScore = 0;
+let quizAnswered = false;
+// START QUIZ
 function startLoveQuiz() {
-  quizIndex = 0;
-  quizScore = 0;
-  quizAnswered = false;
-  showQuizQuestion();
+quizIndex = 0;
+quizScore = 0;
+quizAnswered = false;
+showQuizQuestion();
 }
-
-
-// DISPLAY EACH QUESTION
-
+// SHOW QUESTION
 function showQuizQuestion() {
-  const q = loveQuiz[quizIndex];
-
-  quizAnswered = false;
-
-  document.getElementById("quizQuestion").innerHTML = `
-    <h3>Question ${quizIndex + 1} of ${loveQuiz.length}</h3>
-    <p style="font-size:1.15em;">${q.question}</p>
-  `;
-
-  const optionsArea = document.getElementById("quizOptions");
-  optionsArea.innerHTML = "";
-
-  document.getElementById("quizFeedback").innerHTML = "";
-  document.getElementById("quizNext").style.display = "none";
-
-  if (q.type === "text") {
-    optionsArea.innerHTML = `
-      <textarea id="quizTextAnswer"
-        placeholder="Tell me your answer..."
-        rows="3"
-        style="width:100%; box-sizing:border-box; padding:12px;
-        border-radius:10px; font-family:inherit;">
-      </textarea>
-
-      <button onclick="submitQuizAnswer()"
-        style="margin-top:12px;">
-        Submit answer ❤️
-      </button>
-    `;
-  } else {
-    q.options.forEach((option, index) => {
-      optionsArea.innerHTML += `
-        <button
-          onclick="submitQuizAnswer(${index})"
-          style="display:block; width:100%; margin:10px 0;
-          padding:13px; border-radius:12px; cursor:pointer;">
-          ${option}
-        </button>
-      `;
-    });
-  }
+const q = loveQuiz[quizIndex];
+quizAnswered = false;
+document.getElementById("quizQuestion").innerHTML = `
+<h3>Question ${quizIndex + 1} of ${loveQuiz.length}</h3>
+<p style="font-size:1.15em;">${q.question}</p>
+`;
+const optionsArea = document.getElementById("quizOptions");
+optionsArea.innerHTML = "";
+document.getElementById("quizFeedback").innerHTML = "";
+document.getElementById("quizNext").style.display = "none";
+if (q.type === "text") {
+optionsArea.innerHTML = `
+<textarea id="quizTextAnswer"
+placeholder="Tell me your answer..."
+rows="3"
+style="width:100%; padding:12px;
+border-radius:10px; font-family:inherit;">
+</textarea>
+<button onclick="submitQuizAnswer()"
+style="margin-top:12px;">
+Submit answer ❤️
+</button>
+`;
+} else {
+q.options.forEach((option,index) => {
+optionsArea.innerHTML += `
+<button
+onclick="submitQuizAnswer(${index})"
+style="display:block; width:100%; margin:10px 0;
+padding:13px; border-radius:12px;">
+${option}
+</button>
+`;
+});
 }
-
-
-// CHECK THE ANSWER
-
+}
+// CHECK ANSWER
 function submitQuizAnswer(selectedIndex) {
-  if (quizAnswered) return;
-
-  const q = loveQuiz[quizIndex];
-  let answer = "";
-
-  if (q.type === "text") {
-    answer = document.getElementById("quizTextAnswer").value.trim();
-
-    if (!answer) {
-      document.getElementById("quizFeedback").innerHTML =
-        "Come on babe, give me something! 😂";
-      return;
-    }
-  } else {
-    answer = q.options[selectedIndex];
-  }
-
-  quizAnswered = true;
-
-  let feedback = "";
-
-  // Questions with scored answers: 1, 2, 4 and 6
-  if ([0, 1, 3, 5].includes(quizIndex)) {
-    let isCorrect;
-
-    if (quizIndex === 3) {
-      const lowerAnswer = answer.toLowerCase();
-      isCorrect = lowerAnswer.includes("slowly") ||
-                  lowerAnswer.includes("heaven");
-    } else {
-      isCorrect = q.correct.some(
-        a => answer.toLowerCase().trim() === a.toLowerCase().trim()
-      );
-    }
-
-    if (isCorrect) {
-      quizScore++;
-      feedback = q.messages.correct;
-    } else {
-      feedback = q.messages.wrong;
-    }
-  } 
-  // Question 3: accept all three personal answers
-  else if (quizIndex === 2) {
-    feedback = q.messages[answer];
-  } 
-  // Question 5: any written answer
-  else if (quizIndex === 4) {
-    feedback = q.messages.correct;
-  } 
-  // Question 7: any written answer
-  else if (quizIndex === 6) {
-    feedback = "😄😄";
-  }
-
-  document.getElementById("quizFeedback").innerHTML = `
-    <p style="background:#fff5e6; color:#681025;
-    padding:15px; border-radius:12px; line-height:1.6;">
-      ${feedback}
-    </p>
-  `;
-
-  document.getElementById("quizNext").style.display = "inline-block";
-
-  if (quizIndex === loveQuiz.length - 1) {
-    document.getElementById("quizNext").textContent =
-      "See my result ❤️";
-  }
-
-  document.querySelectorAll("#quizOptions button").forEach(button => {
-    button.disabled = true;
-    button.style.opacity = "0.7";
-  });
-
-  const textAnswer = document.getElementById("quizTextAnswer");
-  if (textAnswer) textAnswer.disabled = true;
+if (quizAnswered) return;
+const q = loveQuiz[quizIndex];
+let answer = "";
+if (q.type === "text") {
+answer = document.getElementById("quizTextAnswer").value.trim();
+if (!answer) {
+document.getElementById("quizFeedback").innerHTML =
+"Come on babe, give me something! 😂";
+return;
 }
-
-
-
-// MOVE TO THE NEXT QUESTION
-
+} else {
+answer = q.options[selectedIndex];
+}
+quizAnswered = true;
+let feedback = "";
+// SCORED QUESTIONS: 1, 2, 4 AND 6
+if ([0,1,3,5].includes(quizIndex)) {
+let isCorrect;
+if (quizIndex === 3) {
+const lowerAnswer = answer.toLowerCase();
+isCorrect =
+lowerAnswer.includes("slowly") ||
+lowerAnswer.includes("heaven");
+} else {
+isCorrect = q.correct.some(
+a => answer.toLowerCase().trim() === a.toLowerCase().trim()
+);
+}
+if (isCorrect) {
+quizScore++;
+feedback = q.messages.correct;
+} else {
+feedback = q.messages.wrong;
+}
+}
+// QUESTION 3
+else if (quizIndex === 2) {
+feedback = q.messages[answer];
+}
+// QUESTION 5
+else if (quizIndex === 4) {
+feedback = q.messages.correct;
+}
+// QUESTION 7
+else if (quizIndex === 6) {
+feedback = "😄😄";
+}
+document.getElementById("quizFeedback").innerHTML = `
+<p style="background:#fff5e6; color:#681025;
+padding:15px; border-radius:12px; line-height:1.6;">
+${feedback}
+</p>
+`;
+document.getElementById("quizNext").style.display = "inline-block";
+if (quizIndex === loveQuiz.length - 1) {
+document.getElementById("quizNext").textContent =
+"See my result ❤️";
+}
+document.querySelectorAll("#quizOptions button").forEach(button => {
+button.disabled = true;
+});
+const textAnswer = document.getElementById("quizTextAnswer");
+if (textAnswer) textAnswer.disabled = true;
+}
+// NEXT QUESTION
 function nextQuizQuestion() {
-  quizIndex++;
-
-  if (quizIndex < loveQuiz.length) {
-    showQuizQuestion();
-  } else {
-    showQuizResult();
-  }
+quizIndex++;
+if (quizIndex < loveQuiz.length) {
+showQuizQuestion();
+} else {
+showQuizResult();
 }
-
-
-// FINAL QUIZ RESULT
-
+}
+// QUIZ RESULT
 function showQuizResult() {
-  document.getElementById("quizQuestion").innerHTML = "";
-  document.getElementById("quizOptions").innerHTML = "";
-  document.getElementById("quizFeedback").innerHTML = "";
-  document.getElementById("quizNext").style.display = "none";
-
-  let message = "";
-
-  if (quizScore === 4) {
-    message = "PERFECT, LIKE YOU! You really do pay attention to us. ❤️";
-  } else if (quizScore === 3) {
-    message = "WOWWW! Almost perfect, babe! You know our little story so well. 🥰";
-  } else if (quizScore === 2) {
-    message = "Not bad at all, babe! Looks like you remember most of our little adventures. 🥰";
-  } else if (quizScore === 1) {
-    message = "HAHAHA, we might need a few more dates to refresh that memory! 😂❤️";
-  } else {
-    message = "It's okay babe, the important thing is that we're making many more memories together. ❤️";
-  }
-
-  document.getElementById("quizResult").innerHTML = `
-    <h2>Quiz complete! 🎉</h2>
-    <h3>Your score: ${quizScore}/4</h3>
-    <p style="line-height:1.7;">${message}</p>
-    <h3>Here's to many more memories together. ❤️</h3>
-  `;
+document.getElementById("quizQuestion").innerHTML = "";
+document.getElementById("quizOptions").innerHTML = "";
+document.getElementById("quizFeedback").innerHTML = "";
+document.getElementById("quizNext").style.display = "none";
+let message = "";
+if (quizScore === 4) {
+message = "PERFECT, LIKE YOU! You really do pay attention to us. ❤️";
+} else if (quizScore === 3) {
+message = "WOWWW! Almost perfect, babe! You know our little story so well. 🥰";
+} else if (quizScore === 2) {
+message = "Not bad at all, babe! Looks like you remember most of our little adventures. 🥰";
+} else if (quizScore === 1) {
+message = "HAHAHA, we might need a few more dates to refresh that memory! 😂❤️";
+} else {
+message = "It's okay babe, the important thing is that we're making many more memories together. ❤️";
 }
-
-    
+document.getElementById("quizResult").innerHTML = `
+<h2>Quiz complete! 🎉</h2>
+<h3>Your score: ${quizScore}/4</h3>
+<p style="line-height:1.7;">${message}</p>
+<h3>Here's to many more memories together. ❤️</h3>
+`;
+}
+// DAY 7: REVEAL AFTER FORM
+function revealAfterFormMessage() {
+document.getElementById("afterFormMessage").style.display = "block";
+document.getElementById("afterFormMessage").scrollIntoView({
+behavior:"smooth"
+});
+}
+// MIDNIGHT BUTTON
+function updateMidnightButton() {
+const button = document.getElementById("midnightButton");
+const countdown = document.getElementById("midnightCountdown");
+if (!button || !countdown) return;
+if (Date.now() >= newYear.getTime()) {
+button.disabled = false;
+countdown.textContent = "It's a new year, my love! 🥹❤️";
+} else {
+button.disabled = true;
+countdown.textContent = "Our midnight surprise is waiting... 🎆";
+}
+}
+function openMidnightLetter() {
+if (Date.now() < newYear.getTime()) return;
+document.getElementById("midnightLetter").style.display = "block";
+document.getElementById("midnightLetter").scrollIntoView({
+behavior:"smooth"
+});
+}
+// CLOSE GIFT
 function closeGift() {
-
-  document.getElementById("surprise")
-
-    .style.display = "none";
-
+document.getElementById("surprise").style.display = "none";
 }
-
-
-
 // FALLING SNOW
-
 for (let i = 0; i < 35; i++) {
-
-
-
-  const snow = document.createElement("div");
-
-
-
-  snow.className = "snow";
-
-  snow.textContent = "❄";
-
-
-
-  snow.style.left = Math.random() * 100 + "vw";
-
-  snow.style.fontSize = 8 + Math.random() * 15 + "px";
-
-  snow.style.animationDuration = 5 + Math.random() * 10 + "s";
-
-  snow.style.animationDelay = Math.random() * 10 + "s";
-
-
-
-  document.body.appendChild(snow);
-
+const snow = document.createElement("div");
+snow.className = "snow";
+snow.textContent = "❄";
+snow.style.left = Math.random() * 100 + "vw";
+snow.style.fontSize = 8 + Math.random() * 15 + "px";
+snow.style.animationDuration = 5 + Math.random() * 10 + "s";
+snow.style.animationDelay = Math.random() * 10 + "s";
+document.body.appendChild(snow);
 }
-
-
-
+// START WEBSITE
 updateTimers();
-
 setInterval(updateTimers, 1000);
-
-
-
 </script>
-
 </body>
-
 </html>
 
