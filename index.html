@@ -1185,10 +1185,63 @@ function nextGirlfriendQuestion() {
   if (girlfriendIndex < girlfriendQuestions.length) {
     showGirlfriendQuestion();
   } else {
-    document.getElementById("girlfriendQuiz").style.display = "none";
-    document.getElementById("girlfriendResult").style.display = "block";
+    document.getElementById("girlfriendQuiz").innerHTML = `
+      <div style="
+        background:rgba(255,255,255,0.12);
+        border:1px solid #d4af37;
+        padding:20px;
+        border-radius:15px;
+      ">
+        <h3>One last thing, babe... 🥹❤️</h3>
+
+        <p>
+          Before you officially renew this contract,
+          is there anything you'd like to tell your
+          favourite human?
+        </p>
+
+        <textarea
+          id="girlfriendPersonalAnswer"
+          placeholder="Tell me something my love... ❤️"
+          rows="5"
+          style="
+            width:100%;
+            padding:12px;
+            border-radius:10px;
+            font-family:Georgia,serif;
+            font-size:16px;
+            box-sizing:border-box;
+          ">
+        </textarea>
+
+        <button class="midnight-button"
+          onclick="submitGirlfriendPersonalAnswer()">
+          Submit my final answer ❤️
+        </button>
+      </div>
+    `;
   }
 }
+
+function submitGirlfriendPersonalAnswer() {
+  const answer = document
+    .getElementById("girlfriendPersonalAnswer")
+    .value.trim();
+
+  if (!answer) {
+    alert("You can't leave your favourite human without a message! 🥹❤️");
+    return;
+  }
+
+  girlfriendAnswers.push({
+    question: "A final message to my favourite human and a little secret fantasy of yours",
+    answer: answer
+  });
+
+  document.getElementById("girlfriendQuiz").style.display = "none";
+  document.getElementById("girlfriendResult").style.display = "block";
+}
+
 
 function sendGirlfriendApplication() {
   const phoneNumber = "255744331611";
