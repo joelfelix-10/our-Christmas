@@ -248,8 +248,8 @@ message:"Eight dreams for our future, and a Happy New Year from me. I can't wait
 },
 {
 icon:"🗺️",
-title:"Our Next Adventure",
-message:"Nine little adventures, just you and me. I am planning a special date for us!"
+title:"It's all about business",
+message:"Sign the contracttttt"
 },
 {
 icon:"🫶",
@@ -657,6 +657,63 @@ if (i === 7) {
   `;
 }
 
+// DAY 9: THE GIRLFRIEND APPLICATION
+if (i === 8) {
+  const dayNineArea = document.getElementById("daySevenContent");
+
+  dayNineArea.innerHTML = `
+    <div class="newyear-celebration">
+      <div class="fireworks">💼 ❤️ 💍</div>
+
+      <h2 style="color:#FFD76A;">
+        The Girlfriend Application
+      </h2>
+
+      <p>
+        Welcome, babe! 😂❤️
+
+        Your current girlfriend contract is being reviewed.
+        Before we renew it, you'll need to complete this
+        very important application.
+      </p>
+
+      <p><strong>Position:</strong> My Favourite Person</p>
+      <p><strong>Contract duration:</strong> Forever (hopefully 😂)</p>
+
+      <div id="girlfriendQuiz"></div>
+
+      <div id="girlfriendResult" style="display:none;">
+        <h2 style="color:#FFD76A;">
+          APPLICATION APPROVED! 🎉
+        </h2>
+
+        <p>You have successfully renewed your position as:</p>
+
+        <h2 style="color:#FFD76A;">
+          MY FAVOURITE PERSON ❤️
+        </h2>
+
+        <p><strong>Contract duration:</strong> FOREVER ♾️</p>
+        <p><strong>Salary:</strong> Unlimited kisses, hugs and affection.</p>
+
+        <p>
+          Signed with love,<br>
+          Your favourite human. ❤️
+        </p>
+
+        <button class="midnight-button"
+          onclick="sendGirlfriendApplication()">
+          Send my application to my boyfriend ❤️
+        </button>
+
+        <p id="applicationSendMessage"></p>
+      </div>
+    </div>
+  `;
+
+  startGirlfriendApplication();
+}
+
 const panel = document.getElementById("surprise");
 panel.style.display = "block";
 panel.scrollIntoView({ behavior: "smooth" });
@@ -949,6 +1006,301 @@ behavior:"smooth"
 function closeGift() {
 document.getElementById("surprise").style.display = "none";
 }
+
+const girlfriendQuestions = [
+  {
+    question: "Are you willing to tolerate my nonsense for another year? 😂",
+    options: [
+      "Absolutely, unfortunately I love him ❤️",
+      "ummm maybe 😂"
+    ],
+    replies: [
+      "HAHAHA, you have no choice now. 😭❤️",
+      "Come on my njeri 😭😂"
+    ]
+  },
+  {
+    question: "What happens when I steal your food?",
+    options: [
+      "I forgive you because you're the love of my life.",
+      "I'm stealing yours next time. 😈"
+    ],
+    replies: [
+      "See? This is why I love you. 😂",
+      "Swearrrrr? I'll be guarding my plate. 😭"
+    ]
+  },
+  {
+    question: "How many kisses should you receive daily?",
+    options: [
+      "10 kisses.",
+      "50 kisses.",
+      "UNLIMITED. Obviously."
+    ],
+    replies: [
+      "That's a reasonable starting point. 😂",
+      "Now we're talkingggg. ❤️",
+      "Correct answer. Cant stop, wont stop. 😭❤️"
+    ]
+  },
+  {
+    question: "If I say I'm fineeeee without eye contact, what does that actually mean?",
+    options: [
+      "He's actually fine.",
+      "Something is definitely wrong. 😭"
+    ],
+    replies: [
+      "HAHAHA, I wish it were that simple.",
+      "You know me too well. 😂❤️"
+    ]
+  },
+  {
+    question: "Are you prepared for random hugs and kisses?",
+    options: [
+      "Always!",
+      "You do that anyway so....😂❤️"
+    ],
+    replies: [
+      "Good, because there's no escaping. 😂",
+      "THATS MY GIRL! ❤️"
+    ]
+  },
+  {
+    question: "What's your biggest responsibility as my girlfriend?",
+    options: [
+      "Making him happy.",
+      "Loving him.",
+      "ALL OF THE ABOVE."
+    ],
+    replies: [
+      "And you do make me happy. 🥹",
+      "I'll happily accept that love. ❤️",
+      "LOOK AT THAT, SHE UNDERSTANDS THE ASSIGNMENT! 😂"
+    ]
+  },
+  {
+    question: "Do you accept being my favourite distraction?",
+    options: [
+      "Yes, proudly.",
+      "I already am. 😌"
+    ],
+    replies: [
+      "And a very successful one. 😂",
+      "Very confident, aren't we? I love it. ❤️"
+    ]
+  },
+  {
+    question: "How long would you like to renew your girlfriend contract for? 😂❤️",
+    options: [
+    "Another year ❤️",
+    "Five more years 🥰",
+    "Ten more years 😭",
+    "FOREVER. To infinity and beyond! ♾️"
+  ],
+  replies: [
+    "Only one year? I'll have to impress you again. 😂",
+    "Five years? I like the sound of that! ❤️",
+    "TEN YEARS! We're getting somewhere. 😭",
+    "FOREVER IT IS! I guess u r stuck with me. 😂❤️"
+  ]
+}
+];
+
+let girlfriendIndex = 0;
+let girlfriendAnswers = [];
+
+function startGirlfriendApplication() {
+  girlfriendIndex = 0;
+  girlfriendAnswers = [];
+  showGirlfriendQuestion();
+}
+
+function showGirlfriendQuestion() {
+  const q = girlfriendQuestions[girlfriendIndex];
+
+  let html = `
+    <p style="color:#FFD76A;">
+      Question ${girlfriendIndex + 1} of ${girlfriendQuestions.length}
+    </p>
+
+    <div style="
+      background:rgba(255,255,255,0.12);
+      border:1px solid #d4af37;
+      padding:18px;
+      border-radius:15px;
+    ">
+      <h3>${q.question}</h3>
+  `;
+
+  q.options.forEach((option, index) => {
+    html += `
+      <button
+        style="
+          display:block;
+          width:100%;
+          margin:10px 0;
+          padding:13px;
+        "
+        onclick="chooseGirlfriendAnswer(${index})">
+        ${option}
+      </button>
+    `;
+  });
+
+  html += `</div><div id="girlfriendFeedback"></div>`;
+
+  document.getElementById("girlfriendQuiz").innerHTML = html;
+}
+
+function chooseGirlfriendAnswer(index) {
+  const q = girlfriendQuestions[girlfriendIndex];
+
+  girlfriendAnswers.push({
+    question: q.question,
+    answer: q.options[index]
+  });
+
+  document.getElementById("girlfriendQuiz").innerHTML = `
+    <div style="
+      background:rgba(255,255,255,0.12);
+      border:1px solid #d4af37;
+      padding:20px;
+      border-radius:15px;
+    ">
+      <h3>${q.replies[index]}</h3>
+
+      <button class="midnight-button"
+        onclick="nextGirlfriendQuestion()">
+        ${girlfriendIndex === girlfriendQuestions.length - 1
+          ? "Get my certificate ❤️"
+          : "Next question ❤️"}
+      </button>
+    </div>
+  `;
+}
+
+function nextGirlfriendQuestion() {
+  girlfriendIndex++;
+
+  if (girlfriendIndex < girlfriendQuestions.length) {
+    showGirlfriendQuestion();
+  } else {
+    document.getElementById("girlfriendQuiz").style.display = "none";
+    document.getElementById("girlfriendResult").style.display = "block";
+  }
+}
+
+function sendGirlfriendApplication() {
+  const phoneNumber = "255700000000";
+
+  let message = "💼❤️ MY GIRLFRIEND RENEWAL APPLICATION ❤️💼\n\n";
+
+  girlfriendAnswers.forEach((item, index) => {
+    message += `${index + 1}. ${item.question}\n`;
+    message += `Answer: ${item.answer}\n\n`;
+  });
+
+  message +=
+    "APPLICATION APPROVED! 🎉❤️\n" +
+    "I officially renew my position as your favourite person! ♾️";
+
+  const whatsappURL =
+    "https://wa.me/" + phoneNumber +
+    "?text=" + encodeURIComponent(message);
+
+  window.open(whatsappURL, "_blank");
+}
+
+<button class="midnight-button"
+  onclick="downloadGirlfriendCertificate()">
+  🌸 Download my certificate
+</button>
+
+function downloadGirlfriendCertificate() {
+  const duration = girlfriendAnswers[7].answer;
+
+  const canvas = document.createElement("canvas");
+  canvas.width = 1400;
+  canvas.height = 1000;
+
+  const ctx = canvas.getContext("2d");
+
+  // Background
+  ctx.fillStyle = "#fffaf2";
+  ctx.fillRect(0, 0, 1400, 1000);
+
+  // Gold borders
+  ctx.strokeStyle = "#c9a34e";
+  ctx.lineWidth = 8;
+  ctx.strokeRect(35, 35, 1330, 930);
+
+  ctx.lineWidth = 2;
+  ctx.strokeRect(55, 55, 1290, 890);
+
+  // Flowers around the edges
+  function flower(x, y, size) {
+    ctx.save();
+    ctx.translate(x, y);
+
+    for (let i = 0; i < 6; i++) {
+      ctx.rotate(Math.PI / 3);
+      ctx.beginPath();
+      ctx.ellipse(0, -size / 2, size / 5, size / 2.5, 0, 0, Math.PI * 2);
+      ctx.fillStyle = "#e8a5b5";
+      ctx.fill();
+    }
+
+    ctx.beginPath();
+    ctx.arc(0, 0, size / 7, 0, Math.PI * 2);
+    ctx.fillStyle = "#d4af37";
+    ctx.fill();
+
+    ctx.restore();
+  }
+
+  // Flower decorations
+  [
+    [100, 100], [1300, 100],
+    [100, 900], [1300, 900],
+    [350, 75], [1050, 75],
+    [350, 925], [1050, 925],
+    [75, 350], [75, 650],
+    [1325, 350], [1325, 650]
+  ].forEach(([x, y]) => flower(x, y, 55));
+
+  // Text helper
+  function centeredText(text, y, size, color, font = "Georgia") {
+    ctx.fillStyle = color;
+    ctx.font = `${size}px ${font}`;
+    ctx.textAlign = "center";
+    ctx.fillText(text, 700, y);
+  }
+
+  centeredText("🌸  OFFICIAL CERTIFICATE  🌸", 190, 38, "#a90025");
+  centeredText("OF GIRLFRIEND CONTRACT RENEWAL", 260, 43, "#a90025");
+
+  centeredText("This is to certify that", 365, 34, "#681025");
+
+  centeredText("MY FAVOURITE PERSON ❤️", 455, 52, "#a90025");
+
+  centeredText("has successfully renewed her girlfriend contract for", 555, 29, "#681025");
+
+  centeredText(duration, 650, 48, "#a90025");
+
+  centeredText("With unlimited hugs, kisses and affection included.", 735, 29, "#681025");
+
+  centeredText("Contract status: APPROVED! ♾️", 815, 34, "#a90025");
+
+  centeredText("Signed with love,", 875, 25, "#681025");
+  centeredText("Your favourite human ❤️", 920, 30, "#a90025");
+
+  // Download as PNG
+  const link = document.createElement("a");
+  link.download = "Girlfriend_Contract_Certificate.png";
+  link.href = canvas.toDataURL("image/png");
+  link.click();
+}
+
 // FALLING SNOW
 for (let i = 0; i < 35; i++) {
 const snow = document.createElement("div");
