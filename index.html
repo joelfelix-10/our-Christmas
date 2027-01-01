@@ -702,6 +702,11 @@ if (i === 8) {
         </p>
 
         <button class="midnight-button"
+        onclick="downloadGirlfriendCertificate()">
+        🌸 Download my certificate
+        </button>
+        
+        <button class="midnight-button"
           onclick="sendGirlfriendApplication()">
           Send my application to my boyfriend ❤️
         </button>
@@ -1215,6 +1220,11 @@ function nextGirlfriendQuestion() {
         </textarea>
 
         <button class="midnight-button"
+        onclick="downloadGirlfriendCertificate()">
+        🌸 Download my certificate
+        </button>
+        
+        <button class="midnight-button"
           onclick="submitGirlfriendPersonalAnswer()">
           Submit my final answer ❤️
         </button>
@@ -1264,10 +1274,7 @@ function sendGirlfriendApplication() {
   window.open(whatsappURL, "_blank");
 }
 
-<button class="midnight-button"
-  onclick="downloadGirlfriendCertificate()">
-  🌸 Download my certificate
-</button>
+
 
 function downloadGirlfriendCertificate() {
   const duration = girlfriendAnswers[7].answer;
